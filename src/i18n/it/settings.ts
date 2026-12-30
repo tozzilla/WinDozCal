@@ -12,6 +12,7 @@ export const settings = {
   },
   notImplemented: "Sezione non ancora implementata.",
   theme: {
+    label: "Tema",
     light: "Chiaro",
     dark: "Scuro",
     system: "Sistema",

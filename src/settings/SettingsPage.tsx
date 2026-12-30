@@ -9,6 +9,7 @@ import type { ThemeMode } from "@/types";
 import { AccountsSettings } from "./AccountsSettings";
 import { CalendarsSettings } from "./CalendarsSettings";
 import { GeneralSettings } from "./GeneralSettings";
+import { FieldRow, SwitchRow } from "./rows";
 
 // Sezioni PRD §34. Funzionanti: General, Accounts, Calendars, Appearance (tema e compact mode), link ai log in Advanced, About.
 // Notifications: il PRD non elenca voci (ADR 018).
@@ -50,27 +51,32 @@ export function SettingsPage() {
           </button>
         ))}
       </nav>
-      <main className="flex-1 overflow-y-auto bg-background p-8">
+      <main className="flex-1 overflow-y-auto bg-background px-8 py-7">
         <h2 className="mb-6 text-[26px] font-bold tracking-[-0.01em]">{sectionLabel(section)}</h2>
         {section === "General" && <GeneralSettings />}
         {section === "Accounts" && <AccountsSettings />}
         {section === "Calendars" && <CalendarsSettings />}
         {section === "Appearance" && (
-          <div className="max-w-xl space-y-6">
-            <div className="flex gap-2">
-              {THEMES.map((value) => (
-                <Button key={value} variant={theme === value ? "default" : "outline"} onClick={() => setTheme(value)}>
-                  {t(`settings.theme.${value}` as TKey)}
-                </Button>
-              ))}
-            </div>
-            <label className="flex items-start justify-between gap-6">
-              <span>
-                <span className="block text-sm font-medium">{t("settings.compact.label")}</span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">{t("settings.compact.description")}</span>
-              </span>
-              <input type="checkbox" className="mt-1 size-4" checked={compact} onChange={(e) => setCompact(e.target.checked)} />
-            </label>
+          <div className="max-w-2xl divide-y">
+            <FieldRow label={t("settings.theme.label")}>
+              <div role="group" aria-label={t("settings.theme.label")} className="flex h-8 overflow-hidden rounded-md border bg-card">
+                {THEMES.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={theme === value}
+                    onClick={() => setTheme(value)}
+                    className={cn(
+                      "px-3.5 text-[13px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                      theme === value ? "bg-primary text-primary-foreground" : "hover:bg-secondary",
+                    )}
+                  >
+                    {t(`settings.theme.${value}` as TKey)}
+                  </button>
+                ))}
+              </div>
+            </FieldRow>
+            <SwitchRow label={t("settings.compact.label")} description={t("settings.compact.description")} checked={compact} onChange={setCompact} />
           </div>
         )}
         {section === "Advanced" && (

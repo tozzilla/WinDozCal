@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { inputClass, labelClass } from "@/components/ui/field";
 import { dateFormat, errorText, useT } from "@/i18n";
 import { openExternal } from "@/providers/externalLinks";
 import {
@@ -35,12 +36,10 @@ function weekdayLabel(d: Weekday): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-const inputClass = "w-full rounded-md border bg-background px-2 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
-
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1">
-      <span className="text-[11px] font-bold tracking-[0.1em] text-muted-foreground uppercase">{label}</span>
+      <span className={labelClass}>{label}</span>
       {children}
     </label>
   );
@@ -213,9 +212,11 @@ export function EventEditor() {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-rail/45 p-4" onClick={onBackdropClick}>
       <form
         onSubmit={submit}
-        className="max-h-full w-full max-w-lg space-y-3 overflow-y-auto rounded-lg border bg-popover p-5 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
+        className="flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-[8px] border bg-popover text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
         style={{ borderTop: `5px solid ${draft.color ?? calendars.find((c) => c.id === draft.calendarId)?.color ?? "var(--border)"}` }}
       >
+        {/* I campi scorrono; errori, scelte e azioni restano sempre visibili in fondo. */}
+        <div className="min-h-0 space-y-3 overflow-y-auto p-5">
         {failedId && (
           <div role="alert" className="space-y-2 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm">
             <p>
@@ -248,7 +249,7 @@ export function EventEditor() {
             placeholder={t("events.editor.title")}
             value={draft.title}
             onChange={(e) => set("title", e.target.value)}
-            className="w-full border-b bg-transparent pb-1.5 text-[22px] font-bold tracking-[-0.01em] outline-none placeholder:font-semibold placeholder:text-muted-foreground/70"
+            className="w-full border-b bg-transparent pb-1.5 text-[22px] font-bold tracking-[-0.01em] outline-none placeholder:font-semibold placeholder:text-muted-foreground"
           />
 
           <div className="grid grid-cols-3 gap-2">
@@ -375,7 +376,9 @@ export function EventEditor() {
           />
           <RemindersField value={draft.reminders} onChange={(v) => set("reminders", v)} />
         </fieldset>
+        </div>
 
+        <div className="shrink-0 space-y-3 border-t px-5 py-3">
         {errors.length > 0 && (
           <ul role="alert" className="space-y-0.5 text-sm text-destructive">
             {errors.map((m) => (
@@ -409,7 +412,7 @@ export function EventEditor() {
         )}
 
         {readOnly && (
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex items-center justify-between gap-3">
             <p className="text-xs text-muted-foreground">{t("events.editor.readOnly")}</p>
             <div className="flex shrink-0 gap-2">
               {isValidConferenceUrl(draft.conferenceUrl) && (
@@ -424,7 +427,7 @@ export function EventEditor() {
           </div>
         )}
         {!readOnly && !choosingScope && !confirmDelete && (
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between">
             {event ? (
               <Button
                 type="button"
@@ -467,6 +470,7 @@ export function EventEditor() {
             </Button>
           </div>
         )}
+        </div>
       </form>
     </div>
   );

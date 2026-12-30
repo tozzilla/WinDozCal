@@ -110,6 +110,8 @@
     --event-mix: #FFFFFF;
     --event-tint: 10%;
     --hatch: rgb(16 20 42 / 12%);
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6075' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 
 .dark {
@@ -160,6 +162,8 @@
     --event-mix: #12162B;
     --event-tint: 22%;
     --hatch: rgb(232 234 243 / 14%);
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA1BD' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310142A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -186,6 +190,47 @@ body,
 #root {
   height: 100%;
   overflow: hidden;
+}
+
+/* Controlli nativi nel linguaggio dell'app: freccia dei menu, caselle, pulsanti di scelta, icone di data e ora. */
+select {
+  appearance: none;
+  padding-right: 28px !important;
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 14px;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--muted-foreground);
+  border-radius: 3px;
+  background: var(--card) center / 12px no-repeat;
+}
+input[type="radio"] {
+  border-radius: 50%;
+}
+input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  background-image: var(--check);
+}
+input[type="radio"]:checked {
+  border: 5px solid var(--primary);
+}
+input:is([type="checkbox"], [type="radio"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+input:is([type="checkbox"], [type="radio"]):disabled {
+  opacity: 0.5;
+}
+::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
 }
 
 /* Palinsesto: al passaggio su un evento i vicini si attenuano; un evento affiancato a un altro si apre a tutta colonna. */

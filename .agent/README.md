@@ -26,6 +26,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | [Tasks/completed/fase-2.md](Tasks/completed/fase-2.md) | Fase 2 (PRD §43), completata con v0.4.0 (aperta la verifica Microsoft con account reale) |
 | [Tasks/fase-3.md](Tasks/fase-3.md) | Bozza Fase 3 (§44) |
 | [Tasks/redesign-frontend.md](Tasks/redesign-frontend.md) | Redesign del frontend (Palinsesto) |
+| [Tasks/rifinitura-ui.md](Tasks/rifinitura-ui.md) | Rifinitura grafica completa nello stile Palinsesto (30 dic 2026): implementata e verificata |
 | [Tasks/impostazioni-34.md](Tasks/impostazioni-34.md) | Impostazioni PRD §34: primo giorno, orario di lavoro, durata, calendario predefinito, compact mode |
 | [Tasks/release-0.5.4.md](Tasks/release-0.5.4.md) | Release 0.5.4: Google nell'app pubblica, decisioni, verifiche e comando di build |
 | [Tasks/i18n-caldav.md](Tasks/i18n-caldav.md) | Localizzazione it/en/es/fr/de (ADR 022) e account CalDAV (ADR 023): implementati e verificati il 26 nov 2026, non committati |

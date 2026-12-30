@@ -263,7 +263,7 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
                         onPointerDown={(down) => begin(e, "move", down)}
                         onKeyDown={(k) => k.key === "Enter" && onSelectEvent(e)}
                         className={cn(
-                          "@container absolute cursor-grab touch-none overflow-hidden rounded-[4px] px-2 pt-[5px] pb-1 text-left text-[12.5px] leading-[1.3] text-foreground outline-none select-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "@container absolute isolate z-[5] cursor-grab touch-none overflow-hidden rounded-[4px] px-2 pt-[5px] pb-1 text-left text-[12.5px] leading-[1.3] text-foreground outline-none select-none focus-visible:ring-2 focus-visible:ring-ring",
                           mark === "onair" && "ring-2 ring-onair",
                           dragging && "z-20 cursor-grabbing opacity-90 shadow-[0_8px_22px_rgb(16_20_42/0.22)]",
                         )}
@@ -279,6 +279,10 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
                           } as React.CSSProperties
                         }
                       >
+                        {/* La banda passa dietro il testo: nell'evento in corso resta come traccia attenuata. */}
+                        {mark === "onair" && nowTop > top && nowTop < top + height && (
+                          <span aria-hidden className="absolute inset-x-0 -z-10 h-[3px] -translate-y-1/2 bg-onair/35" style={{ top: nowTop - top - 1 }} />
+                        )}
                         {mark && !oneLine && (
                           <span className={cn("mb-1 inline-block max-w-full truncate rounded-[3px] px-1 py-px align-top text-[10px] font-bold tracking-[0.05em] @max-[96px]:hidden", MARK_CLASS[mark])}>
                             {MARK_LABEL[mark]}
@@ -320,9 +324,9 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
             })}
           </div>
           {todayVisible && (
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 z-10" style={{ top: nowTop }}>
-              <div className="absolute right-0 left-16 h-[3px] -translate-y-1/2 bg-onair" />
-              <span className="absolute left-0.5 flex -translate-y-1/2 items-center gap-1 rounded-[3px] bg-onair px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] whitespace-nowrap text-onair-foreground">
+            <div aria-hidden className="pointer-events-none">
+              <div className="absolute right-0 left-16 z-[3] h-[3px] -translate-y-1/2 bg-onair" style={{ top: nowTop }} />
+              <span style={{ top: nowTop }} className="absolute left-0.5 z-10 flex -translate-y-1/2 items-center gap-1 rounded-[3px] bg-onair px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] whitespace-nowrap text-onair-foreground">
                 <span className="onair-tally size-1.5 rounded-full bg-onair-foreground" />
                 {t("calendar.nowMarker", { time: formatTime(now) })}
               </span>

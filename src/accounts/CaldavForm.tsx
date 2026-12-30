@@ -1,10 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { inputClass } from "@/components/ui/field";
 import { errorText, useT } from "@/i18n";
 import { useConnectCaldav, useUpdateCaldavPassword } from "@/providers/queries";
-
-const inputClass =
-  "w-full rounded-md border bg-background px-2.5 py-1.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50";
 
 /** Il server ha rifiutato il certificato: suggerisce l'importazione nell'archivio di Windows (ADR 023). */
 const looksLikeCertificateError = (text: string) => /certificat|\btls\b|\bssl\b/i.test(text);
@@ -54,7 +52,7 @@ export function CaldavForm({ onDone, onCancel }: { onDone?: () => void; onCancel
     <form onSubmit={submit} className="w-full max-w-sm space-y-3" aria-label={t("accounts.caldav.title")}>
       <h3 className="text-sm font-bold">{t("accounts.caldav.title")}</h3>
       <div className="space-y-1">
-        <label htmlFor={`${id}-url`} className="text-xs font-medium">
+        <label htmlFor={`${id}-url`} className="block text-[13px] font-semibold">
           {t("accounts.caldav.serverUrl")}
         </label>
         <input
@@ -67,7 +65,7 @@ export function CaldavForm({ onDone, onCancel }: { onDone?: () => void; onCancel
           placeholder="https://cloud.example.com/remote.php/dav"
           value={serverUrl}
           onChange={(e) => setServerUrl(e.target.value)}
-          className={inputClass}
+          className={`${inputClass} bg-card`}
         />
         <p className="text-xs text-muted-foreground">{t("accounts.caldav.hint")}</p>
         {insecure && (
@@ -77,16 +75,16 @@ export function CaldavForm({ onDone, onCancel }: { onDone?: () => void; onCancel
         )}
       </div>
       <div className="space-y-1">
-        <label htmlFor={`${id}-user`} className="text-xs font-medium">
+        <label htmlFor={`${id}-user`} className="block text-[13px] font-semibold">
           {t("accounts.caldav.username")}
         </label>
-        <input id={`${id}-user`} type="text" required autoComplete="off" spellCheck={false} value={username} onChange={(e) => setUsername(e.target.value)} className={inputClass} />
+        <input id={`${id}-user`} type="text" required autoComplete="off" spellCheck={false} value={username} onChange={(e) => setUsername(e.target.value)} className={`${inputClass} bg-card`} />
       </div>
       <div className="space-y-1">
-        <label htmlFor={`${id}-pwd`} className="text-xs font-medium">
+        <label htmlFor={`${id}-pwd`} className="block text-[13px] font-semibold">
           {t("accounts.caldav.password")}
         </label>
-        <input id={`${id}-pwd`} type="password" required autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+        <input id={`${id}-pwd`} type="password" required autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} bg-card`} />
         <p className="text-xs text-muted-foreground">{t("accounts.caldav.passwordHint")}</p>
       </div>
       <FormError error={connect.error} />
@@ -120,10 +118,10 @@ export function CaldavPasswordPrompt({ accountId, onDone, onCancel }: { accountI
   return (
     <form onSubmit={submit} className="flex w-full flex-wrap items-end gap-2" aria-label={t("accounts.caldav.newPassword")}>
       <div className="min-w-48 flex-1 space-y-1">
-        <label htmlFor={`${id}-pwd`} className="text-xs font-medium">
+        <label htmlFor={`${id}-pwd`} className="block text-[13px] font-semibold">
           {t("accounts.caldav.newPassword")}
         </label>
-        <input id={`${id}-pwd`} type="password" required autoFocus autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+        <input id={`${id}-pwd`} type="password" required autoFocus autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClass} bg-card`} />
       </div>
       <Button type="submit" size="sm" disabled={!password || update.isPending}>
         {t("accounts.caldav.savePassword")}

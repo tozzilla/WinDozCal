@@ -89,7 +89,7 @@ export function CalendarSurface() {
       />
       {pendingMove && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-rail/45 p-4" onClick={(e) => e.target === e.currentTarget && setPendingMove(null)}>
-          <div className="w-full max-w-lg rounded-lg border bg-popover p-5 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
+          <div className="w-full max-w-lg rounded-[8px] border bg-popover p-5 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
             <ScopeChoice
               question={t("shell.move.question", { title: pendingMove.event.title, start: formatTime(pendingMove.start), end: formatTime(pendingMove.end) })}
               note={t("shell.move.note")}

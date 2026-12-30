@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { dateFormat, errorText, hasKey, useT, type TKey } from "@/i18n";
 import {
   useAccounts,
+  useCalendars,
   useConnectGoogle,
   useConnectMicrosoft,
   useDisconnectAccount,
@@ -18,6 +19,7 @@ import {
 export function AccountsSettings() {
   const t = useT();
   const { data: accounts = [] } = useAccounts();
+  const { data: calendars = [] } = useCalendars();
   const connect = useConnectMicrosoft();
   const connectGoogle = useConnectGoogle();
   const { data: available } = useProviderAvailability();
@@ -48,12 +50,15 @@ export function AccountsSettings() {
           </Button>
         </div>
       )}
-      <ul className="divide-y rounded-lg border">
+      <ul className="divide-y rounded-lg border bg-card">
         {accounts.map((a) => (
           <li key={a.id} className="flex flex-wrap items-center gap-3 p-3">
+            {/* Barretta d'identità del canale, come nella rail. */}
+            <span aria-hidden className="h-8 w-1.5 shrink-0 rounded-[1px]" style={{ background: calendars.find((c) => c.account_id === a.id)?.color ?? "var(--border)" }} />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-medium">
-                {a.name} <span className="font-normal text-muted-foreground">· {t(`accounts.providers.${a.provider}` as TKey)}</span>
+              <div className="truncate text-[15px] font-semibold">
+                {a.name}
+                {a.provider !== "local" && <span className="font-normal text-muted-foreground"> · {t(`accounts.providers.${a.provider}` as TKey)}</span>}
               </div>
               <div className="truncate text-xs text-muted-foreground">
                 {a.email && `${a.email} · `}
@@ -111,9 +116,9 @@ export function AccountsSettings() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2">
         {available?.google && (
-          <Button disabled={connectGoogle.isPending} onClick={() => run(connectGoogle.mutateAsync())}>
+          <Button variant="outline" disabled={connectGoogle.isPending} onClick={() => run(connectGoogle.mutateAsync())}>
             {t("accounts.addGoogle")}
           </Button>
         )}

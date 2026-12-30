@@ -54,7 +54,7 @@ export function SearchPanel() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-center bg-rail/35 p-4 pt-[12vh]" onClick={(e) => e.target === e.currentTarget && setSearchOpen(false)}>
-      <div role="dialog" aria-label={t("shell.search.title")} className="h-fit w-full max-w-xl overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
+      <div role="dialog" aria-label={t("shell.search.title")} className="h-fit w-full max-w-xl overflow-hidden rounded-[8px] border bg-popover text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
         <div className="flex items-center gap-2 border-b px-3">
           <Search className="size-4 text-muted-foreground" />
           <input
@@ -63,7 +63,7 @@ export function SearchPanel() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder={t("shell.search.placeholder")}
-            className="w-full bg-transparent py-3.5 text-[16px] outline-none placeholder:text-muted-foreground/80"
+            className="w-full bg-transparent py-3.5 text-[16px] outline-none placeholder:text-muted-foreground"
           />
         </div>
         {debounced.trim() && (

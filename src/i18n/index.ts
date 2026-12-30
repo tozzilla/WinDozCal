@@ -128,7 +128,9 @@ export function translate(lang: Language, key: TKey | string, params?: TParams):
     text =
       lookup(DICTIONARIES[lang], `${key}_${category}`) ??
       (count === 0 ? lookup(DICTIONARIES[lang], `${key}_${rules.select(0)}`) : undefined) ??
-      lookup(DICTIONARIES[lang], `${key}_other`);
+      lookup(DICTIONARIES[lang], `${key}_other`) ??
+      // Chiave senza varianti plurali ("+{count} altri"): vale il testo della lingua attiva, prima del ripiego.
+      lookup(DICTIONARIES[lang], key);
     if (text === undefined && lang !== FALLBACK) return translate(FALLBACK, key, params);
     text ??= lookup(DICTIONARIES.it, `${key}_${new Intl.PluralRules("it-IT").select(count)}`) ?? lookup(DICTIONARIES.it, `${key}_other`);
   }

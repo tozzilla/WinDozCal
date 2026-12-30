@@ -2,63 +2,15 @@ import { COMPLETE_LANGUAGES, LANGUAGE_NAMES, errorText, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { useSettings, useUpdateSettings } from "@/providers/queries";
 import { DEFAULT_DURATIONS, LANGUAGES, type LanguageSetting, type Settings } from "@/types";
+import { inputClass } from "@/components/ui/field";
 import { HOLIDAY_COUNTRIES, isHolidayCountry } from "@/utils/holidays";
+import { FieldRow, SwitchRow } from "./rows";
 
-const selectClass = "rounded-md border bg-background px-2 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50";
+const selectClass = cn(inputClass, "w-auto bg-card");
 
 /** Orari a passi di 30 minuti, in minuti dalla mezzanotte (limiti in docs/CONTRACT.md). */
 const HALF_HOURS = Array.from({ length: 49 }, (_, i) => i * 30);
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-
-function FieldRow({ label, description, children }: { label: string; description?: string; children: React.ReactNode }) {
-  return (
-    <div className="flex items-start justify-between gap-6 py-3">
-      <div>
-        <div className="text-sm font-medium">{label}</div>
-        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
-      </div>
-      <div className="flex shrink-0 items-center gap-2 text-sm">{children}</div>
-    </div>
-  );
-}
-
-interface SwitchRowProps {
-  label: string;
-  description?: string;
-  checked: boolean;
-  disabled?: boolean;
-  onChange: (checked: boolean) => void;
-}
-
-function SwitchRow({ label, description, checked, disabled, onChange }: SwitchRowProps) {
-  return (
-    <div className={cn("flex items-start justify-between gap-6 py-3", disabled && "opacity-50")}>
-      <div>
-        <div className="text-sm font-medium">{label}</div>
-        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        disabled={disabled}
-        onClick={() => onChange(!checked)}
-        className={cn(
-          "relative mt-0.5 h-5 w-9 shrink-0 rounded-full border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-          checked ? "border-primary bg-primary" : "bg-muted",
-        )}
-      >
-        <span
-          className={cn(
-            "absolute top-0.5 size-3.5 rounded-full bg-background shadow transition-all",
-            checked ? "left-[1.1rem]" : "left-0.5",
-          )}
-        />
-      </button>
-    </div>
-  );
-}
 
 /** Sezione General (PRD §34): avvio, tray e preferenze del calendario. Ogni modifica si salva subito; un errore resta visibile. */
 export function GeneralSettings() {
@@ -76,7 +28,7 @@ export function GeneralSettings() {
   const save = (patch: Partial<Settings>) => update.mutate({ ...settings, ...patch });
 
   return (
-    <div className="max-w-xl">
+    <div className="max-w-2xl">
       <div className="divide-y">
         <SwitchRow
           label={t("settings.general.startOnLogin")}

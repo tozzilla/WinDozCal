@@ -38,11 +38,11 @@ export function AgendaView({ date, events, calendars, annotations, onSelectEvent
   const marks = broadcastMarks(events, calendars, now);
 
   return (
-    <div className="h-full overflow-y-auto bg-grid px-8 py-5">
+    <div className="h-full overflow-y-auto bg-grid px-8 pt-3 pb-8">
       {groups.map(({ day, items, annotation }) => (
-        <section key={day.toISOString()} className="mb-6 max-w-3xl">
-          <div className="mb-1 flex items-baseline gap-3 border-b pb-1.5">
-            <h3 className={cn("shrink-0 text-[12px] font-bold tracking-[0.14em] uppercase", isSameDay(day, now) ? "text-onair" : "text-muted-foreground")}>
+        <section key={day.toISOString()} className="mb-5 max-w-4xl">
+          <div className="sticky top-0 z-[1] flex items-baseline gap-3 border-b bg-grid pt-2 pb-2">
+            <h3 className={cn("shrink-0 text-[13px] font-bold tracking-[0.1em] uppercase", isSameDay(day, now) ? "text-onair" : "text-foreground")}>
               {dayLabel(day, now, t)}
             </h3>
             <HolidayLabel annotation={annotation} className="min-w-0 text-[12px]" />
@@ -55,16 +55,27 @@ export function AgendaView({ date, events, calendars, annotations, onSelectEvent
               onClick={() => onSelectEvent(e)}
               className="flex w-full items-center gap-4 border-b border-grid-line px-1 py-2.5 text-left outline-none hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className={cn("w-28 shrink-0 font-bold", e.all_day ? "text-[13px] text-muted-foreground" : "text-[17px]")}>
-                {e.all_day ? t("calendar.agenda.allDay") : formatTime(eventInterval(e).start)}
+              <span className={cn("flex w-32 shrink-0 items-baseline gap-1.5 font-bold", e.all_day ? "text-[13px] text-muted-foreground" : "text-[17px]")}>
+                {e.all_day ? (
+                  t("calendar.agenda.allDay")
+                ) : (
+                  <>
+                    {formatTime(eventInterval(e).start)}
+                    <span className="text-[13px] font-semibold text-muted-foreground">–{formatTime(eventInterval(e).end)}</span>
+                  </>
+                )}
               </span>
               <span aria-hidden className="h-5 w-1.5 shrink-0 rounded-[1px]" style={{ backgroundColor: e.color ?? calendarColor(calendars, e.calendar_id) }} />
-              <EventIcon name={e.icon} className="size-4 shrink-0 text-muted-foreground" />
-              <span className="truncate text-[15px] font-semibold">{e.title}</span>
+              {/* Spazio dell'icona sempre riservato: i titoli restano incolonnati. */}
+              <span className="-mr-1 grid size-4 shrink-0 place-items-center">
+                <EventIcon name={e.icon} className="size-4 text-muted-foreground" />
+              </span>
+              <span className="min-w-0 truncate text-[15px] font-semibold">{e.title}</span>
+              <span className="ml-auto max-w-[30%] shrink-0 truncate text-[13px] text-muted-foreground">{calendars.find((c) => c.id === e.calendar_id)?.name}</span>
               {marks.get(eventKey(e)) && (
                 <span
                   className={cn(
-                    "ml-auto shrink-0 rounded-[3px] px-1.5 py-px text-[10px] font-bold tracking-[0.08em]",
+                    "shrink-0 rounded-[3px] px-1.5 py-px text-[10px] font-bold tracking-[0.08em]",
                     marks.get(eventKey(e)) === "onair" ? "bg-onair text-onair-foreground" : marks.get(eventKey(e)) === "next" ? "bg-primary text-primary-foreground" : "bg-onair/12 text-onair",
                   )}
                 >

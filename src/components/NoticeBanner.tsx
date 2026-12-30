@@ -18,7 +18,7 @@ export function NoticeBanner() {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 rounded-lg border bg-popover px-4 py-2 text-sm text-popover-foreground shadow-lg"
+      className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 max-w-[calc(100vw-2rem)] rounded-md border border-sidebar-border bg-rail px-4 py-2.5 text-[13px] font-semibold text-rail-foreground shadow-[0_8px_22px_rgb(16_20_42/0.22)]"
     >
       {notice}
     </div>

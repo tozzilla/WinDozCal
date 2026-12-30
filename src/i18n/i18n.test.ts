@@ -18,6 +18,11 @@ describe("i18n (ADR 022)", () => {
     expect(t("shell.update.available", { version: "1.0", current: "0.9" })).toBe("WinDozCal 1.0 is available (installed 0.9).");
   });
 
+  it("una chiave con count ma senza varianti plurali resta nella lingua attiva", () => {
+    expect(translate("it", "calendar.month.more", { count: 1 })).toBe("+1 altri");
+    expect(translate("de", "calendar.month.more", { count: 3 })).toBe("+3 weitere");
+  });
+
   it("una lingua secondaria senza la chiave mostra l'inglese", () => {
     const update = de.shell!.update!;
     const saved = update.later;

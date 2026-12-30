@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { inputClass, labelClass } from "@/components/ui/field";
 import { useT } from "@/i18n";
 import type { NewAttendee } from "@/types";
 import { validateAttendees } from "@/utils/validation";
-
-const inputClass = "w-full rounded-md border bg-background px-2 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
 
 interface Props {
   value: NewAttendee[];
@@ -34,7 +33,7 @@ export function AttendeesField({ value, onChange, readOnlyNote }: Props) {
 
   return (
     <div className="space-y-2">
-      <span className="text-[11px] font-bold tracking-[0.1em] text-muted-foreground uppercase">{t("events.attendees.title")}</span>
+      <span className={labelClass}>{t("events.attendees.title")}</span>
       {value.length > 0 && (
         <ul className="space-y-1">
           {value.map((a) => (

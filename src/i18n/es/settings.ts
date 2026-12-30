@@ -15,6 +15,7 @@ export const settings: PartialDictionary["settings"] = {
   },
   notImplemented: "Esta sección aún no está implementada.",
   theme: {
+    label: "Tema",
     light: "Claro",
     dark: "Oscuro",
     system: "Sistema",

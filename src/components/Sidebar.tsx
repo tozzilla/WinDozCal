@@ -44,8 +44,8 @@ export function Sidebar() {
 
   return (
     <aside className="flex w-52 shrink-0 flex-col bg-rail text-rail-foreground xl:w-62">
-      <div className="px-3.5 pt-3.5 pb-3 text-[17px] font-bold tracking-[0.02em]">WinDozCal</div>
-      <div className="flex-1 space-y-[18px] overflow-y-auto px-3 pb-4">
+      <div className="flex h-15 shrink-0 items-center px-4 text-[17px] font-bold tracking-[0.02em]">WinDozCal</div>
+      <div className="flex-1 space-y-[18px] overflow-y-auto px-3 pt-1 pb-4">
         {accounts.map((account) => {
           const own = calendars.filter((c) => c.account_id === account.id);
           const allVisible = own.length > 0 && own.every((c) => c.visible);
@@ -143,7 +143,7 @@ export function Sidebar() {
             aria-label={t("shell.sidebar.colorOf", { name: menuCalendar.name })}
             onClick={(ev) => ev.stopPropagation()}
             onKeyDown={(ev) => ev.key === "Escape" && setMenu(null)}
-            className="absolute w-60 rounded-lg border bg-popover p-3 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
+            className="absolute w-60 rounded-[8px] border bg-popover p-3 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
             style={{ left: Math.min(menu.x, window.innerWidth - 256), top: Math.min(menu.y, window.innerHeight - 170) }}
           >
             <p className="mb-2 truncate text-[11px] font-bold tracking-[0.1em] text-muted-foreground uppercase">{t("shell.sidebar.colorHeading", { name: menuCalendar.name })}</p>

@@ -14,6 +14,7 @@ export const settings: Dictionary["settings"] = {
   },
   notImplemented: "This section is not implemented yet.",
   theme: {
+    label: "Theme",
     light: "Light",
     dark: "Dark",
     system: "System",

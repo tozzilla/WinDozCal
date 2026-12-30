@@ -42,8 +42,8 @@ export function isSameDay(a: Date, b: Date): boolean {
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function formatMonthYear(d: Date): string {
-  return capitalize(dateFormat({ month: "long", year: "numeric" }).format(d));
+export function formatMonthYear(d: Date, month: "long" | "short" = "long"): string {
+  return capitalize(dateFormat({ month, year: "numeric" }).format(d));
 }
 
 export function formatWeekday(d: Date, style: "short" | "long" = "short"): string {

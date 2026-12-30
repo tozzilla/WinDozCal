@@ -11,7 +11,7 @@ import { addDays, formatMonthYear, startOfWeek, type WeekStart } from "@/utils/d
 import { isoWeek } from "@/utils/isoWeek";
 
 const iconButton =
-  "grid size-8 place-items-center rounded-md border bg-card text-foreground outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring";
+  "grid size-8 shrink-0 place-items-center rounded-md border bg-card text-foreground outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring";
 
 /**
  * Settimana ISO da mostrare accanto al mese (ADR 024): Giorno e Agenda quella della data, Settimana quella
@@ -41,8 +41,8 @@ export function Header() {
   const week = settings.show_week_numbers ? headerWeek(view, currentDate, today, settings.week_start) : null;
 
   return (
-    <header className="flex h-15 shrink-0 items-center gap-2 border-b bg-card px-3 xl:px-5">
-      <button type="button" className={cn(iconButton, "mr-1 border-transparent")} aria-label={t("shell.header.toggleSidebar")} onClick={toggleSidebar}>
+    <header className="@container flex h-15 shrink-0 items-center gap-1.5 border-b bg-card px-3 xl:gap-2 xl:px-5">
+      <button type="button" className={cn(iconButton, "border-transparent @min-[760px]:mr-1")} aria-label={t("shell.header.toggleSidebar")} onClick={toggleSidebar}>
         <PanelLeft className="size-4" />
       </button>
       <button type="button" className={iconButton} aria-label={t("shell.header.previous")} onClick={() => setCurrentDate(navigate(currentDate, -1))}>
@@ -53,12 +53,15 @@ export function Header() {
       </button>
       <button
         type="button"
-        className="h-8 rounded-md border bg-card px-3 text-[12px] font-semibold outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 shrink-0 rounded-md border bg-card px-2.5 text-[13px] @min-[760px]:px-3 font-semibold outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
         onClick={() => setCurrentDate(new Date())}
       >
         {t("shell.header.today")}
       </button>
-      <h1 className="ml-3 text-[20px] leading-none font-bold tracking-[-0.01em] whitespace-nowrap xl:text-[25px]">{formatMonthYear(currentDate)}</h1>
+      <h1 className="ml-1 min-w-0 truncate text-[17px] @min-[760px]:text-[20px] leading-[1.2] font-bold tracking-[-0.01em] @min-[760px]:ml-3 @min-[1120px]:text-[25px]">
+        <span className="@max-[760px]:hidden">{formatMonthYear(currentDate)}</span>
+        <span className="hidden @max-[760px]:inline">{formatMonthYear(currentDate, "short")}</span>
+      </h1>
       {week !== null && (
         <span
           title={t("calendar.weekNumberTitle", { week })}
@@ -68,16 +71,16 @@ export function Header() {
         </span>
       )}
 
-      <div className="ml-auto flex items-center gap-2 xl:gap-2.5">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 @min-[760px]:gap-2 xl:gap-2.5">
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
           aria-label={t("shell.header.searchAria")}
-          className="flex h-8 items-center gap-2 rounded-md border bg-card px-2.5 text-[13px] xl:w-58 text-muted-foreground outline-none hover:border-muted-foreground/40 focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-8 items-center gap-2 rounded-md border bg-card px-2.5 text-[13px] @min-[960px]:w-44 @min-[1120px]:w-58 text-muted-foreground outline-none hover:border-muted-foreground/40 focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Search className="size-3.5" />
-          <span className="hidden flex-1 text-left xl:inline">{t("shell.header.search")}</span>
-          <kbd className="hidden font-sans text-[12px] xl:inline">Ctrl+K</kbd>
+          <span className="hidden flex-1 truncate text-left @min-[960px]:inline">{t("shell.header.search")}</span>
+          <kbd className="hidden font-sans text-[12px] @min-[960px]:inline">Ctrl+K</kbd>
         </button>
         <div role="tablist" aria-label={t("shell.header.views")} className="flex h-8 overflow-hidden rounded-md border bg-card">
           {viewOrder.map((v) => (
@@ -88,7 +91,7 @@ export function Header() {
               aria-selected={v === view}
               onClick={() => setView(v)}
               className={cn(
-                "px-2.5 text-[13px] font-semibold outline-none xl:px-3.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                "px-2 text-[13px] font-semibold outline-none @min-[760px]:px-2.5 @min-[1120px]:px-3.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                 v === view ? "bg-primary text-primary-foreground" : "hover:bg-secondary",
               )}
             >

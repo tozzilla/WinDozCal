@@ -173,7 +173,7 @@ Riferimenti: direzione assegnata dal seed `8d1d189d`, composizione approvata `.i
 Un solo grottesco, **National Park** (variabile, OFL, servito localmente da `@fontsource-variable/national-park`), scelto dal ranker sul lettering del comp; ripiego Bahnschrift. Cifre tabulari ovunque (`font-variant-numeric: tabular-nums` su `html`).
 
 ### Hierarchy
-- Display 44px (solo primo avvio), titoli di pagina 26px, titolo del periodo 25px bold (20px sotto 1280px), titolo nei dialoghi 22px, Quick Add 20px, brand e orari dell'Agenda 17px, campo di ricerca 16px.
+- Display 44px (solo primo avvio), titoli di pagina 26px, titolo del periodo 25px bold (20px con header sotto 1120px, 17px e mese abbreviato sotto 760px: container query), titolo nei dialoghi 22px, Quick Add 20px, brand e orari dell'Agenda 17px, campo di ricerca 16px.
 - Numero del giorno 24px bold, giorno della settimana 12px maiuscolo spaziato 0.08em.
 - Ore dell'asse 15px bold; orario dell'evento 13px bold al 75% d'inchiostro; titolo dell'evento 12.5px semibold.
 - Etichette di canale e di sezione 11px bold maiuscolo spaziato 0.12em; tag 10px bold maiuscolo.
@@ -187,6 +187,8 @@ Un solo grottesco, **National Park** (variabile, OFL, servito localmente da `@fo
 - Eventi inseriti di 4px per lato nella colonna; sovrapposti affiancati, ma sotto i 140px di colonna (container query `tgcol`) a cascata con scarto del 40%.
 - Eventi sotto i 44px di altezza su una riga ("11:00 Standup"); nelle colonne sotto i 96px tag sostituiti da un punto colorato e solo l'ora d'inizio.
 - Fascia di tutto il giorno: una barra per evento estesa sui giorni che copre.
+- Mese: nelle celle solo le barre che ci stanno intere, poi "+N altri" (`src/calendar/monthChips.ts`); ora d'inizio a destra da 190px di cella; giorni di altri mesi su fondo `background`.
+- Agenda: colonna massima 56rem, inizio e fine, icona in uno spazio riservato, nome del calendario a destra, giorno fisso allo scorrimento.
 - Finestra minima 900x600 (`tauri.conf.json`).
 
 ## Elevation & Depth
@@ -209,13 +211,13 @@ Primario navy pieno 32px d'altezza; secondario con filetto e fondo griglia; icon
 Rail dei canali: brand, per ogni account barretta d'identità e nome maiuscolo spaziato (clic: mostra/nasconde tutto il canale), calendari con quadratino-colore come casella, punto rosso per gli account da riconnettere, Impostazioni in fondo. Le impostazioni usano la stessa rail con la voce attiva segnata da una barretta rossa.
 
 ### Inputs / Fields
-Campi a 6px con filetto `rule`, focus con anello `focus` blu. Etichette 11px maiuscole spaziate. Dialoghi con fascia superiore del colore del calendario scelto (editor) o barretta di canale accanto al contenuto (Quick Add, ricerca).
+Campi a 6px con filetto `rule`, focus con anello `focus` blu. Etichette 11px maiuscole spaziate. Classi condivise in `src/components/ui/field.ts`; select, checkbox, radio e icone di data e ora sono disegnati in `src/index.css`, uguali nei due temi. Righe delle impostazioni in `src/settings/rows.tsx`. Nell'editor scorre il corpo; errori, scelta della serie e azioni restano nel piede fisso. Dialoghi con fascia superiore del colore del calendario scelto (editor) o barretta di canale accanto al contenuto (Quick Add, ricerca).
 
 ### Aspetto degli eventi
 Colore dell'evento dalla palette dei colori evento di Google (11 colori, `EVENT_COLORS` in `src/calendar/appearance.tsx`), icona lucide a 14px prima del titolo, pattern `dots` / `grid` / `lines` con l'inchiostro tenue `--hatch`. La banda resta del calendario; il pattern si somma al tratteggio del libero (ADR 017).
 
 ### Banda IN ONDA (componente firma)
-Linea rossa da 3px attraverso tutte le colonne all'ora attuale, con etichetta "IN ONDA hh:mm" sull'asse delle ore e una spia che respira (2.4s, disattivata con `prefers-reduced-motion`). L'evento in corso è cerchiato di rosso con il tag IN ONDA; un evento che inizia mentre è in corso un evento di un altro account riceve CONFLITTO; il primo evento successivo di oggi senza altri segni riceve A SEGUIRE (`broadcastMarks` in `src/calendar/palinsesto.ts`).
+Linea rossa da 3px attraverso tutte le colonne all'ora attuale, dietro gli eventi (dentro l'evento in corso ne resta una traccia al 35%, sotto il testo), con etichetta "IN ONDA hh:mm" sull'asse delle ore e una spia che respira (2.4s, disattivata con `prefers-reduced-motion`). L'evento in corso è cerchiato di rosso con il tag IN ONDA; un evento che inizia mentre è in corso un evento di un altro account riceve CONFLITTO; il primo evento successivo di oggi senza altri segni riceve A SEGUIRE (`broadcastMarks` in `src/calendar/palinsesto.ts`).
 
 ## Do's and Don'ts
 

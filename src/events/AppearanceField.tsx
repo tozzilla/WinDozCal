@@ -1,5 +1,6 @@
 import { Ban, Check } from "lucide-react";
 import { EVENT_COLORS, EVENT_ICONS, EVENT_PATTERNS } from "@/calendar/appearance";
+import { labelClass } from "@/components/ui/field";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +10,6 @@ interface Appearance {
   pattern: string | null;
 }
 
-const legend = "text-[11px] font-bold tracking-[0.1em] text-muted-foreground uppercase";
 const choice =
   "grid size-8 place-items-center rounded-md border outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 
@@ -17,9 +17,9 @@ const choice =
 export function AppearanceField({ value, calendarColor, onChange }: { value: Appearance; calendarColor: string; onChange: (v: Appearance) => void }) {
   const t = useT();
   return (
-    <div className="space-y-3">
-      <fieldset className="space-y-1">
-        <legend className={legend}>{t("events.appearance.color")}</legend>
+    <div className="space-y-4">
+      <fieldset>
+        <legend className={cn(labelClass, "mb-1")}>{t("events.appearance.color")}</legend>
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
@@ -49,9 +49,9 @@ export function AppearanceField({ value, calendarColor, onChange }: { value: App
         </div>
       </fieldset>
 
-      <fieldset className="space-y-1">
-        <legend className={legend}>{t("events.appearance.icon")}</legend>
-        <div className="flex flex-wrap gap-1.5">
+      <fieldset>
+        <legend className={cn(labelClass, "mb-1")}>{t("events.appearance.icon")}</legend>
+        <div className="grid w-fit grid-cols-9 gap-1.5">
           <button type="button" title={t("events.appearance.noIcon")} aria-label={t("events.appearance.noIcon")} aria-pressed={value.icon === null} onClick={() => onChange({ ...value, icon: null })} className={choice}>
             <Ban className="size-4 text-muted-foreground" />
           </button>
@@ -63,8 +63,8 @@ export function AppearanceField({ value, calendarColor, onChange }: { value: App
         </div>
       </fieldset>
 
-      <fieldset className="space-y-1">
-        <legend className={legend}>{t("events.appearance.fill")}</legend>
+      <fieldset>
+        <legend className={cn(labelClass, "mb-1")}>{t("events.appearance.fill")}</legend>
         <div className="flex flex-wrap gap-1.5">
           {[{ key: null, label: t("events.appearance.solid") }, ...Object.entries(EVENT_PATTERNS).map(([key, p]) => ({ key, label: p.label }))].map(({ key, label }) => {
             const p = key ? EVENT_PATTERNS[key] : undefined;
@@ -74,7 +74,7 @@ export function AppearanceField({ value, calendarColor, onChange }: { value: App
                 type="button"
                 aria-pressed={value.pattern === key}
                 onClick={() => onChange({ ...value, pattern: key })}
-                className={cn(choice, "h-8 w-auto gap-2 px-2.5 text-[12px] font-semibold")}
+                className={cn(choice, "flex w-auto items-center gap-2 px-2.5 text-[12px] font-semibold")}
               >
                 <span
                   aria-hidden
