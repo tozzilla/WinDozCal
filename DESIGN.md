@@ -193,7 +193,7 @@ Un solo grottesco, **National Park** (variabile, OFL, servito localmente da `@fo
 
 ## Elevation & Depth
 
-Piatto. Un'unica ombra, `0 8px 22px rgb(16 20 42 / 0.22)`, per l'evento sollevato (passaggio del mouse, focus, trascinamento) e un'ombra di dialogo `0 18px 48px rgb(16 20 42 / 0.28)` sotto un velo navy (`rail` al 35-45%).
+Due aspetti, scelti in Impostazioni › Aspetto › Trasparenze (ADR 025). **Vetro** (default, classe `glass`): superfici semitrasparenti sull'acrilico della finestra, sfocatura sotto intestazioni (`frost`), veli (`scrim`) e pannelli (`panel`), alone del colore del canale sugli eventi, luce rossa solo su IN ONDA. **Piatto** (trasparenze spente): un'unica ombra, `0 8px 22px rgb(16 20 42 / 0.22)`, per l'evento sollevato (passaggio del mouse, focus, trascinamento) e un'ombra di dialogo `0 18px 48px rgb(16 20 42 / 0.28)` sotto un velo navy (`rail` al 35-45%).
 
 ### Named Rules
 - **Sollevare è selezionare.** L'evento sotto il puntatore o con il focus si allarga di qualche pixel oltre la colonna e i vicini scendono al 78% di opacità.

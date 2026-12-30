@@ -20,6 +20,10 @@ export const settings: PartialDictionary["settings"] = {
     dark: "Dunkel",
     system: "System",
   },
+  glass: {
+    label: "Transparenz",
+    description: "Fenster und Bereiche in Glasoptik, durch die der Windows-Desktop scheint. Für deckende Flächen ausschalten.",
+  },
   compact: {
     label: "Kompaktmodus",
     description: "Ein dichteres Stundenraster in Tag und Woche, um mehr Stunden ohne Scrollen zu sehen.",

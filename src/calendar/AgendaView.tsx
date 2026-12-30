@@ -41,7 +41,7 @@ export function AgendaView({ date, events, calendars, annotations, onSelectEvent
     <div className="h-full overflow-y-auto bg-grid px-8 pt-3 pb-8">
       {groups.map(({ day, items, annotation }) => (
         <section key={day.toISOString()} className="mb-5 max-w-4xl">
-          <div className="sticky top-0 z-[1] flex items-baseline gap-3 border-b bg-grid pt-2 pb-2">
+          <div className="sticky top-0 z-[1] flex items-baseline gap-3 border-b frost bg-grid pt-2 pb-2">
             <h3 className={cn("shrink-0 text-[13px] font-bold tracking-[0.1em] uppercase", isSameDay(day, now) ? "text-onair" : "text-foreground")}>
               {dayLabel(day, now, t)}
             </h3>

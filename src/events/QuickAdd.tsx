@@ -75,8 +75,8 @@ export function QuickAdd() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center bg-rail/35 p-4 pt-[18vh]" onClick={(e) => e.target === e.currentTarget && close()}>
-      <form role="dialog" aria-label={t("events.quickAdd.dialog")} onSubmit={submit} className="h-fit w-full max-w-lg space-y-3 rounded-[8px] border bg-popover p-4 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
+    <div className="fixed inset-0 z-50 flex justify-center scrim bg-rail/35 p-4 pt-[18vh]" onClick={(e) => e.target === e.currentTarget && close()}>
+      <form role="dialog" aria-label={t("events.quickAdd.dialog")} onSubmit={submit} className="h-fit w-full max-w-lg space-y-3 rounded-[8px] border panel bg-popover p-4 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
         <input
           autoFocus
           value={text}

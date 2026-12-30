@@ -19,6 +19,10 @@ export const settings: Dictionary["settings"] = {
     dark: "Dark",
     system: "System",
   },
+  glass: {
+    label: "Transparency",
+    description: "Glass window and panels, with the Windows desktop showing through. Turn it off for solid surfaces.",
+  },
   compact: {
     label: "Compact mode",
     description: "A denser hour grid in Day and Week, to see more hours without scrolling.",

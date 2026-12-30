@@ -17,6 +17,10 @@ export const settings = {
     dark: "Scuro",
     system: "Sistema",
   },
+  glass: {
+    label: "Trasparenze",
+    description: "Finestra e pannelli effetto vetro, con lo sfondo di Windows che traspare. Disattivale per superfici piene.",
+  },
   compact: {
     label: "Modalità compatta",
     description: "Griglia oraria più fitta in Giorno e Settimana, per vedere più ore senza scorrere.",

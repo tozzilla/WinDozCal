@@ -9,6 +9,8 @@ interface UiState {
   theme: ThemeMode;
   /** Appearance › compact mode (PRD §34): scala oraria ridotta. */
   compact: boolean;
+  /** Appearance › trasparenze (ADR 025). */
+  glass: boolean;
   settingsOpen: boolean;
   searchOpen: boolean;
   quickAddOpen: boolean;
@@ -19,6 +21,7 @@ interface UiState {
   toggleSidebar: () => void;
   setTheme: (theme: ThemeMode) => void;
   setCompact: (compact: boolean) => void;
+  setGlass: (glass: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
   setSearchOpen: (open: boolean) => void;
   setQuickAddOpen: (open: boolean) => void;
@@ -33,6 +36,7 @@ export const useUiStore = create<UiState>()(
       sidebarOpen: true,
       theme: "system",
       compact: false,
+      glass: true,
       settingsOpen: false,
       searchOpen: false,
       quickAddOpen: false,
@@ -42,6 +46,7 @@ export const useUiStore = create<UiState>()(
       toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
       setTheme: (theme) => set({ theme }),
       setCompact: (compact) => set({ compact }),
+      setGlass: (glass) => set({ glass }),
       setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
       setSearchOpen: (searchOpen) => set({ searchOpen }),
       setQuickAddOpen: (quickAddOpen) => set({ quickAddOpen }),
@@ -49,7 +54,7 @@ export const useUiStore = create<UiState>()(
     }),
     {
       name: "windozcal-ui",
-      partialize: (s) => ({ view: s.view, sidebarOpen: s.sidebarOpen, theme: s.theme, compact: s.compact }),
+      partialize: (s) => ({ view: s.view, sidebarOpen: s.sidebarOpen, theme: s.theme, compact: s.compact, glass: s.glass }),
     },
   ),
 );

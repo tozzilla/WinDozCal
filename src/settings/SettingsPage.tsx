@@ -22,7 +22,7 @@ export function SettingsPage() {
   const t = useT();
   const sectionLabel = (s: Section) => t(`settings.sections.${s.toLowerCase()}` as TKey);
   const [section, setSection] = useState<Section>("Appearance");
-  const { theme, setTheme, compact, setCompact, setSettingsOpen } = useUiStore();
+  const { theme, setTheme, compact, setCompact, glass, setGlass, setSettingsOpen } = useUiStore();
 
   return (
     <div className="flex h-full">
@@ -76,6 +76,7 @@ export function SettingsPage() {
                 ))}
               </div>
             </FieldRow>
+            <SwitchRow label={t("settings.glass.label")} description={t("settings.glass.description")} checked={glass} onChange={setGlass} />
             <SwitchRow label={t("settings.compact.label")} description={t("settings.compact.description")} checked={compact} onChange={setCompact} />
           </div>
         )}

@@ -113,8 +113,8 @@ export function EventEditor() {
 
   if (open && event && !draft) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-rail/45 p-4" onClick={onBackdropClick}>
-        <div className="rounded-lg border bg-popover p-5 text-sm shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
+      <div className="fixed inset-0 z-50 flex items-center justify-center scrim bg-rail/45 p-4" onClick={onBackdropClick}>
+        <div className="rounded-lg border panel bg-popover p-5 text-sm shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
           {detail.isError ? (
             <>
               <p className="mb-3 text-destructive">{t("events.editor.loadFailed", { error: errorText(detail.error) })}</p>
@@ -209,10 +209,10 @@ export function EventEditor() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-rail/45 p-4" onClick={onBackdropClick}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center scrim bg-rail/45 p-4" onClick={onBackdropClick}>
       <form
         onSubmit={submit}
-        className="flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-[8px] border bg-popover text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
+        className="flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-[8px] border panel bg-popover text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
         style={{ borderTop: `5px solid ${draft.color ?? calendars.find((c) => c.id === draft.calendarId)?.color ?? "var(--border)"}` }}
       >
         {/* I campi scorrono; errori, scelte e azioni restano sempre visibili in fondo. */}

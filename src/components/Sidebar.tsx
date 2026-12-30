@@ -143,7 +143,7 @@ export function Sidebar() {
             aria-label={t("shell.sidebar.colorOf", { name: menuCalendar.name })}
             onClick={(ev) => ev.stopPropagation()}
             onKeyDown={(ev) => ev.key === "Escape" && setMenu(null)}
-            className="absolute w-60 rounded-[8px] border bg-popover p-3 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
+            className="absolute w-60 rounded-[8px] border panel bg-popover p-3 text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
             style={{ left: Math.min(menu.x, window.innerWidth - 256), top: Math.min(menu.y, window.innerHeight - 170) }}
           >
             <p className="mb-2 truncate text-[11px] font-bold tracking-[0.1em] text-muted-foreground uppercase">{t("shell.sidebar.colorHeading", { name: menuCalendar.name })}</p>

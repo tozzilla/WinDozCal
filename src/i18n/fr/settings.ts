@@ -20,6 +20,10 @@ export const settings: PartialDictionary["settings"] = {
     dark: "Sombre",
     system: "Système",
   },
+  glass: {
+    label: "Transparence",
+    description: "Fenêtre et panneaux effet verre, qui laissent voir le bureau Windows. À désactiver pour des surfaces pleines.",
+  },
   compact: {
     label: "Mode compact",
     description: "Une grille horaire plus dense dans Jour et Semaine, pour voir plus d'heures sans défiler.",

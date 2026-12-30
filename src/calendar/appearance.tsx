@@ -117,11 +117,12 @@ export function eventSurface(calendarColor: string, free: boolean, appearance?: 
   const layers = [pattern?.image, free ? FREE_HATCH : undefined].filter(Boolean);
   const sizes = [pattern ? (pattern.size ?? "auto") : undefined, free ? "auto" : undefined].filter(Boolean);
   return {
+    "--event-color": fill,
     backgroundColor: `color-mix(in srgb, ${fill} var(--event-tint), var(--event-mix))`,
     backgroundImage: layers.length ? layers.join(", ") : undefined,
     backgroundSize: sizes.length ? sizes.join(", ") : undefined,
     borderLeft: `5px solid ${calendarColor}`,
-  };
+  } as CSSProperties;
 }
 
 /** Icona dell'evento, se scelta; dimensione e colore li decide il chiamante. */

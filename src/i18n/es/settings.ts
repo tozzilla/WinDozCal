@@ -20,6 +20,10 @@ export const settings: PartialDictionary["settings"] = {
     dark: "Oscuro",
     system: "Sistema",
   },
+  glass: {
+    label: "Transparencias",
+    description: "Ventana y paneles con efecto cristal que dejan ver el escritorio de Windows. Desactívalas para superficies opacas.",
+  },
   compact: {
     label: "Modo compacto",
     description: "Una cuadrícula de horas más densa en Día y Semana, para ver más horas sin desplazarse.",

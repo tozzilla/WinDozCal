@@ -29,3 +29,8 @@ Stato: implementata e verificata il 30 dic 2026. Perimetro: stile Palinsesto inv
 - Mese e Agenda non aggiornano "oggi" a mezzanotte (preesistente).
 - `.impeccable/design.json` non è allineato a `DESIGN.md`.
 - Commit e release: da decidere.
+
+## Registro (31 dic 2026)
+
+- Rifinitura pubblicata con la 0.6.3 (commit e1c44e5): hash dell'installer ed endpoint dell'updater verificati. Test: 103/103 frontend, 143/145 Rust (i due Microsoft noti).
+- Trasparenze ed effetti di luce ([ADR 025](../System/decisions/025-trasparenze.md)): implementati e verificati nell'app Tauri (chiaro, scuro, interruttore; scorrimento a 75 fps con e senza vetro). Approvati dal proprietario, rilasciati con la 0.7.0.

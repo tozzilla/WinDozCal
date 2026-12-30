@@ -36,7 +36,7 @@ export function SwitchRow({ label, description, checked, disabled, onChange }: S
           checked ? "bg-primary" : "bg-muted-foreground/70",
         )}
       >
-        <span className={cn("absolute top-[3px] left-[3px] size-3.5 rounded-full bg-card transition-transform", checked && "translate-x-4")} />
+        <span className={cn("absolute top-[3px] left-[3px] size-3.5 rounded-full bg-(--knob) shadow-sm transition-transform", checked && "translate-x-4")} />
       </button>
     </FieldRow>
   );

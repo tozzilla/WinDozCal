@@ -146,9 +146,9 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
   const nowTop = ((now.getTime() - startOfDay(now).getTime()) / 3_600_000) * HOUR_HEIGHT;
 
   return (
-    <div className="flex h-full flex-col bg-grid">
-      {/* Intestazioni: stesso scrollbar-gutter del corpo, così le colonne restano allineate. */}
-      <div className="overflow-y-hidden border-b bg-card [scrollbar-gutter:stable]">
+    <div ref={scroller} className="h-full overflow-y-auto bg-grid">
+      {/* Intestazioni fisse dentro lo scorrimento: gli eventi passano sotto il vetro e le colonne restano allineate. */}
+      <div className="frost sticky top-0 z-30 border-b bg-card">
         <div className="flex">
           <div className="w-16 shrink-0" />
           <div className="grid flex-1" style={cols}>
@@ -194,7 +194,7 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
         )}
       </div>
 
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+      <div>
         <div className="relative flex" style={{ height: HOUR_HEIGHT * 24 }}>
           <div className="w-16 shrink-0">
             {HOURS.map((h) => (
@@ -257,6 +257,7 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
                       <div
                         key={key}
                         data-event
+                        data-mark={mark}
                         role="button"
                         tabIndex={0}
                         aria-label={`${e.title}, ${formatTime(start)}–${formatTime(end)}${mark ? `, ${MARK_LABEL[mark].toLowerCase()}` : ""}`}
@@ -325,8 +326,8 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
           </div>
           {todayVisible && (
             <div aria-hidden className="pointer-events-none">
-              <div className="absolute right-0 left-16 z-[3] h-[3px] -translate-y-1/2 bg-onair" style={{ top: nowTop }} />
-              <span style={{ top: nowTop }} className="absolute left-0.5 z-10 flex -translate-y-1/2 items-center gap-1 rounded-[3px] bg-onair px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] whitespace-nowrap text-onair-foreground">
+              <div className="now-band absolute right-0 left-16 z-[3] h-[3px] -translate-y-1/2 bg-onair" style={{ top: nowTop }} />
+              <span style={{ top: nowTop }} className="now-tag absolute left-0.5 z-10 flex -translate-y-1/2 items-center gap-1 rounded-[3px] bg-onair px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] whitespace-nowrap text-onair-foreground">
                 <span className="onair-tally size-1.5 rounded-full bg-onair-foreground" />
                 {t("calendar.nowMarker", { time: formatTime(now) })}
               </span>
