@@ -21,12 +21,12 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | Documento | Contenuto |
 |---|---|
 | [System/architecture.md](System/architecture.md) | Layering, flusso dati local-first, mappa directory |
-| [System/decisions/](System/decisions/) | ADR 001-024 (stato in ciascun file) |
+| [System/decisions/](System/decisions/) | ADR 001-025 (stato in ciascun file) |
 | [Tasks/fase-1.md](Tasks/fase-1.md) | Piano a stage Fase 1 (PRD §42) |
 | [Tasks/completed/fase-2.md](Tasks/completed/fase-2.md) | Fase 2 (PRD §43), completata con v0.4.0 (aperta la verifica Microsoft con account reale) |
 | [Tasks/fase-3.md](Tasks/fase-3.md) | Bozza Fase 3 (§44) |
 | [Tasks/redesign-frontend.md](Tasks/redesign-frontend.md) | Redesign del frontend (Palinsesto) |
-| [Tasks/rifinitura-ui.md](Tasks/rifinitura-ui.md) | Rifinitura grafica completa nello stile Palinsesto (30 dic 2026): implementata e verificata |
+| [Tasks/rifinitura-ui.md](Tasks/rifinitura-ui.md) | Rifinitura grafica (0.6.3) e trasparenze (ADR 025, 0.7.0): rilasciate il 31 dic 2026 |
 | [Tasks/impostazioni-34.md](Tasks/impostazioni-34.md) | Impostazioni PRD §34: primo giorno, orario di lavoro, durata, calendario predefinito, compact mode |
 | [Tasks/release-0.5.4.md](Tasks/release-0.5.4.md) | Release 0.5.4: Google nell'app pubblica, decisioni, verifiche e comando di build |
 | [Tasks/i18n-caldav.md](Tasks/i18n-caldav.md) | Localizzazione it/en/es/fr/de (ADR 022) e account CalDAV (ADR 023): implementati e verificati il 26 nov 2026, non committati |
@@ -62,6 +62,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | 022 | Localizzazione dell'interfaccia: it, en complete; es, fr, de secondarie (estende il PRD) | Accettato |
 | 023 | CalDAV: priorità e perimetro | Proposto |
 | 024 | Numero della settimana, festività nazionali, fasi lunari (estende il PRD) | Accettato |
+| 025 | Trasparenze ed effetti di luce (aggiorna ADR 016) | Accettato |
 
 "Accettato" = deriva direttamente dal PRD. Nuovo ADR: numero successivo, formato Contesto / Decisione / Conseguenze / Stato.
 
