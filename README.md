@@ -50,6 +50,8 @@ winget install Tozzilla.WinDozCal
 
 Requires Windows 11 x64.
 
+**Windows on ARM** *(experimental)*: download `WinDozCal_x.y.z_arm64-setup.exe` instead. It is a native ARM64 build, tested automatically on Windows 11 ARM but not yet on a real device: [feedback is welcome](https://github.com/tozzilla/WinDozCal/issues). If you already run the x64 version on an ARM PC, it keeps updating as x64 until you install the ARM64 one.
+
 ## Why
 
 Windows has never had a great standalone calendar app.

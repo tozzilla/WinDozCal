@@ -1,0 +1,73 @@
+# Prova nativa su Windows ARM64: test, installer e avvio dell'app.
+# Nessun segreto e nessuna pubblicazione: gli installer firmati si creano in locale.
+name: Windows ARM64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TARGET: aarch64-pc-windows-msvc
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  arm64:
+    runs-on: windows-11-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Toolchain
+        run: |
+          rustup target add "$TARGET"
+          rustc -vV
+          clang --version
+          node -p "process.arch"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Rust tests
+        working-directory: src-tauri
+        run: cargo test --lib --target "$TARGET"
+      - name: Installers
+        run: npm run tauri build -- --target "$TARGET" --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - name: Install and launch
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem "src-tauri/target/$env:TARGET/release/bundle/nsis/*-setup.exe"
+          $p = Start-Process $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer exit code $($p.ExitCode)" }
+          $exe = "$env:LOCALAPPDATA\WinDozCal\windozcal.exe"
+          $b = [IO.File]::ReadAllBytes($exe)
+          $machine = [BitConverter]::ToUInt16($b, [BitConverter]::ToInt32($b, 60) + 4)
+          if ($machine -ne 0xAA64) { throw ("not an ARM64 binary: 0x{0:X}" -f $machine) }
+          # Il runner e' amministratore: WebView2 ignora la variabile d'ambiente, la policy no.
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $key -Force | Out-Null
+          New-ItemProperty $key -Name windozcal.exe -Value '--remote-debugging-port=9333' -Force | Out-Null
+          node .github/scripts/smoke.mjs $exe smoke.png
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: windozcal-arm64-test
+          retention-days: 7
+          path: |
+            smoke.png
+            src-tauri/target/aarch64-pc-windows-msvc/release/bundle/nsis/*.exe
+            src-tauri/target/aarch64-pc-windows-msvc/release/bundle/msi/*.msi

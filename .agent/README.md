@@ -4,7 +4,7 @@ Punto di ingresso per ogni sessione. Leggere prima di pianificare; aggiornare do
 
 ## Stato attuale (1 gen 2027)
 
-Release v0.9.0 (1 gen 2027): promemoria predefinito e rotella nel Mese (ADR 027), dall'issue #2, e Quick Add che legge "domani" senza orario come tutto il giorno. Lo stesso giorno la v0.8.0: formato orario a 12 o 24 ore (ADR 026) e Impostazioni aperte su Generale. Prima, v0.7.0 (31 dic 2026): finestra in vetro, pannelli satinati ed effetti di luce (ADR 025); la 0.6.3 ha portato la rifinitura grafica. Ancora prima: v0.6.0-0.6.2 (numero della settimana, festività, fasi lunari, icona del tray con il giorno, nuova icona dell'app), v0.5.4 (Google Calendar, CalDAV, cinque lingue). Fase 2 completata con v0.4.0 (aperta la verifica Microsoft con account reale). Test: frontend 159/159, Rust 152/152.
+Release v0.9.0 (1 gen 2027): promemoria predefinito e rotella nel Mese (ADR 027), dall'issue #2, e Quick Add che legge "domani" senza orario come tutto il giorno. Lo stesso giorno la v0.8.0: formato orario a 12 o 24 ore (ADR 026) e Impostazioni aperte su Generale. Prima, v0.7.0 (31 dic 2026): finestra in vetro, pannelli satinati ed effetti di luce (ADR 025); la 0.6.3 ha portato la rifinitura grafica. Ancora prima: v0.6.0-0.6.2 (numero della settimana, festività, fasi lunari, icona del tray con il giorno, nuova icona dell'app), v0.5.4 (Google Calendar, CalDAV, cinque lingue). Fase 2 completata con v0.4.0 (aperta la verifica Microsoft con account reale). Test: frontend 159/159, Rust 152/152. Alla 0.9.0 si è aggiunta la build ARM64 sperimentale (ADR 028), stesso codice.
 
 ### Seguiti aperti dai piani archiviati
 
@@ -30,7 +30,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | Documento | Contenuto |
 |---|---|
 | [System/architecture.md](System/architecture.md) | Layering, flusso dati local-first, mappa directory |
-| [System/decisions/](System/decisions/) | ADR 001-027 (stato in ciascun file) |
+| [System/decisions/](System/decisions/) | ADR 001-028 (stato in ciascun file) |
 | [Tasks/fase-1.md](Tasks/fase-1.md) | Piano a stage Fase 1 (PRD §42) |
 | [Tasks/completed/fase-2.md](Tasks/completed/fase-2.md) | Fase 2 (PRD §43), completata con v0.4.0 (aperta la verifica Microsoft con account reale) |
 | [Tasks/fase-3.md](Tasks/fase-3.md) | Bozza Fase 3 (§44) |
