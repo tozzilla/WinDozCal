@@ -1,6 +1,6 @@
 # Rifinitura grafica completa
 
-Stato: implementata e verificata il 30 dic 2026. Perimetro: stile Palinsesto invariato (ADR 016), difetti corretti e schermate portate allo stesso livello. Nessuna dipendenza nuova, scorciatoie invariate.
+Stato: rilasciata il 31 dic 2026 (rifinitura 0.6.3, trasparenze 0.7.0). Perimetro: stile Palinsesto invariato (ADR 016), difetti corretti e schermate portate allo stesso livello. Nessuna dipendenza nuova, scorciatoie invariate.
 
 ## Fatto
 
@@ -28,9 +28,31 @@ Stato: implementata e verificata il 30 dic 2026. Perimetro: stile Palinsesto inv
 
 - Mese e Agenda non aggiornano "oggi" a mezzanotte (preesistente).
 - `.impeccable/design.json` non è allineato a `DESIGN.md`.
-- Commit e release: da decidere.
+- Commit e release: fatti il 31 dic 2026 (vedi Registro).
 
 ## Registro (31 dic 2026)
 
 - Rifinitura pubblicata con la 0.6.3 (commit e1c44e5): hash dell'installer ed endpoint dell'updater verificati. Test: 103/103 frontend, 143/145 Rust (i due Microsoft noti).
-- Trasparenze ed effetti di luce ([ADR 025](../System/decisions/025-trasparenze.md)): implementati e verificati nell'app Tauri (chiaro, scuro, interruttore; scorrimento a 75 fps con e senza vetro). Approvati dal proprietario, rilasciati con la 0.7.0.
+- Trasparenze ed effetti di luce ([ADR 025](../../System/decisions/025-trasparenze.md)): implementati e verificati nell'app Tauri (chiaro, scuro, interruttore; scorrimento a 75 fps con e senza vetro). Approvati dal proprietario, rilasciati con la 0.7.0.
+
+## Chiusura (31 dic 2026, 01:03)
+
+**Fatto**:
+- Release 0.6.3 e 0.7.0 pubblicate; hash dell'installer ed endpoint dell'updater verificati. Test: 103/103 frontend, 143/145 Rust (i due Microsoft noti).
+- Screenshot del README rifatti e pubblicati (0f84609), dalla demo nel browser con sfondo simulato.
+- Fuori dal repo: `C:\Developer\tg-windows` (motore di tgk per Windows; provato in Rio), un commit locale, nessun remote.
+
+**Non verificato**: l'installer 0.7.0 non è stato installato; gli effetti sono stati visti solo nella build di sviluppo.
+
+**Bloccato** (decide Andrea, non toccare): note di lancio non committate in `settimana-festivita-lune.md`; `.claude/` non tracciata; repository GitHub per `tg-windows`.
+
+**Prossimi passi**:
+1. Aggiornare l'app sul PC alla 0.7.0 e controllare gli effetti.
+2. Rifare `docs/assets/social-preview.png` (logo Tauri e aspetto vecchi); la carica Andrea a mano.
+3. Barra del titolo integrata nel vetro: da decidere.
+4. Riga "Release" in cima a `.agent/README.md` ferma alla 0.6.0; `.impeccable/design.json` non allineato.
+5. Spostare questo piano in `completed/` e aggiornare l'indice.
+
+**Ambiente**: Rio 0.5.32 via winget; `tg_path` del plugin tgk in `~/.claude/settings.json`; per le immagini in Rio serve `CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1`. Nessuna dipendenza nuova in WinDozCal.
+
+**File toccati** (oltre all'elenco sopra): `.agent/System/decisions/025-trasparenze.md` (creato); `src/calendar/appearance.tsx`, `src/hooks/useTheme.ts`, `src/stores/uiStore.ts`, `src-tauri/{tauri.conf.json,Cargo.toml,Cargo.lock}`, `package.json`, `package-lock.json`, `.agent/README.md`, `docs/assets/screenshots/*.png` (modificati).

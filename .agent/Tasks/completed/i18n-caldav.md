@@ -1,6 +1,6 @@
 # Localizzazione (ADR 022) e CalDAV (ADR 023)
 
-Fonti: ADR 022 (Accettato), ADR 023 (Proposto, implementato sotto le ipotesi dichiarate sotto), PRD §8, §15, §19, §34, §35. Stato: implementato e verificato nell'app (26 nov 2026), non committato. Obiettivo del proprietario: "implementa gli adr, usa un team di agenti sonnet 5.5".
+Fonti: ADR 022 (Accettato), ADR 023 (Proposto, implementato sotto le ipotesi dichiarate sotto), PRD §8, §15, §19, §34, §35. Stato: rilasciato con la v0.5.4 (26 nov 2026); i punti rimasti aperti sono in `.agent/README.md`. Obiettivo del proprietario: "implementa gli adr, usa un team di agenti sonnet 5.5".
 
 Deviazione dichiarata: ADR 023 colloca CalDAV dopo la release 0.5.4; l'obiettivo del proprietario la anticipa. La release 0.5.4 resta non committata e non pubblicata.
 

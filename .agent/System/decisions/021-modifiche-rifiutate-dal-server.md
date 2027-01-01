@@ -1,7 +1,7 @@
 # 021 Modifiche rifiutate dal server
 
 ## Contesto
-Il Sync Engine lascia in coda (`pending_*`) gli errori transitori: rete, rate limit, 5xx. Gli errori permanenti di un singolo evento portavano l'evento a `error`; per esempio Google risponde 403 `forbiddenForNonOrganizer` alla modifica di un evento di cui non si è organizzatori, e 412 a un conflitto di etag. Fino alla 0.5.3 quello stato perdeva l'operazione e il motivo, non veniva mai ritentato e la UI non lo mostrava: la modifica locale restava visibile senza essere sincronizzata. Con Google reale è il caso più probabile (release 0.5.4, `Tasks/release-0.5.4.md`).
+Il Sync Engine lascia in coda (`pending_*`) gli errori transitori: rete, rate limit, 5xx. Gli errori permanenti di un singolo evento portavano l'evento a `error`; per esempio Google risponde 403 `forbiddenForNonOrganizer` alla modifica di un evento di cui non si è organizzatori, e 412 a un conflitto di etag. Fino alla 0.5.3 quello stato perdeva l'operazione e il motivo, non veniva mai ritentato e la UI non lo mostrava: la modifica locale restava visibile senza essere sincronizzata. Con Google reale è il caso più probabile (release 0.5.4, `Tasks/completed/release-0.5.4.md`).
 
 ## Decisione
 - La migrazione 011 aggiunge `failed_op` (l'operazione rifiutata: `pending_create`, `pending_update` o `pending_delete`) e `sync_error`. `sync_error` è il messaggio già scritto nel log, cioè stato HTTP e codice del provider, mai contenuto dell'evento (PRD §35).

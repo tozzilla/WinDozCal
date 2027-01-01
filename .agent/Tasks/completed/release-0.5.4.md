@@ -1,6 +1,6 @@
 # Release 0.5.4: Google Calendar nell'app pubblica
 
-Fonti: PRD §13, §21, §35, §36, §48; ADR 007, 014, 015, 019, 020. Stato: in corso (18 ott 2026). Pubblicazione e installazione sul PC del proprietario solo su sua autorizzazione esplicita.
+Fonti: PRD §13, §21, §35, §36, §48; ADR 007, 014, 015, 019, 020. Stato: rilasciata con la v0.5.4 (26 nov 2026); i punti rimasti aperti sono in `.agent/README.md`. Pubblicazione e installazione sul PC del proprietario solo su sua autorizzazione esplicita.
 
 ## Decisioni del proprietario (18 ott 2026)
 
@@ -44,7 +44,7 @@ Prima di pubblicare: verificare che l'eseguibile di release contenga il client (
   - Backend:
     - comando `provider_availability`;
     - migrazione 011 (`failed_op`, `sync_error`): `mark_event_error` registra operazione e motivo;
-    - `failed_events`, `retry_failed_events`, `discard_failed_event` ([ADR 021](../System/decisions/021-modifiche-rifiutate-dal-server.md));
+    - `failed_events`, `retry_failed_events`, `discard_failed_event` ([ADR 021](../../System/decisions/021-modifiche-rifiutate-dal-server.md));
     - `EventDetail.sync_error`;
     - un cambiamento remoto su un evento in `error` registra un conflitto.
   - Frontend:
@@ -100,5 +100,5 @@ Sopra il lavoro non committato della 0.5.4 ci sono ora la localizzazione e CalDA
 
 ## Nota (25 nov 2026): issue #1 su GitHub
 
-Risposta pubblicata su autorizzazione del proprietario: https://github.com/tozzilla/WinDozCal/issues/1#issuecomment-7176403805. Impegni presi in pubblico: interfaccia in inglese con un livello di localizzazione, ad alta priorità (oggi il PRD non la prevede: serve un ADR o una modifica al PRD); CalDAV confermato dopo la release Google, come da `fase-3.md`. Chiesto all'utente quale server CalDAV usa sul NAS, per i test. ADR scritti lo stesso giorno, in stato Proposto: [022](../System/decisions/022-localizzazione-interfaccia.md) localizzazione, [023](../System/decisions/023-caldav-priorita-perimetro.md) CalDAV.
+Risposta pubblicata su autorizzazione del proprietario: https://github.com/tozzilla/WinDozCal/issues/1#issuecomment-7176403805. Impegni presi in pubblico: interfaccia in inglese con un livello di localizzazione, ad alta priorità (oggi il PRD non la prevede: serve un ADR o una modifica al PRD); CalDAV confermato dopo la release Google, come da `fase-3.md`. Chiesto all'utente quale server CalDAV usa sul NAS, per i test. ADR scritti lo stesso giorno, in stato Proposto: [022](../../System/decisions/022-localizzazione-interfaccia.md) localizzazione, [023](../../System/decisions/023-caldav-priorita-perimetro.md) CalDAV.
 - 26 nov 2026: release v0.5.4 pubblicata su autorizzazione del proprietario ("ok, procedi"): build firmata dal commit dff8749 (client Google incorporato, verificato senza stamparlo), asset NSIS, MSI, .sig, latest.json, SHA256SUMS.txt. README: Google e CalDAV segnati come rilasciati. Immagine di anteprima social in `docs/assets/social-preview.png` (1280x640, dati demo), da caricare a mano in Settings › Social preview.
