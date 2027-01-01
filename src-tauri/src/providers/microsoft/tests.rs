@@ -87,6 +87,11 @@ fn serve(route: Route) -> (String, Arc<Mutex<Vec<Seen>>>) {
     (base, seen)
 }
 
+/// "Adesso" dei test: le serie di prova sono di ottobre 2026 e devono restare nella finestra.
+pub(super) fn fixed_now() -> DateTime<Utc> {
+    Utc.with_ymd_and_hms(2026, 10, 7, 0, 0, 0).unwrap()
+}
+
 fn calendar() -> Calendar {
     Calendar {
         id: "local-cal".into(),
@@ -190,7 +195,19 @@ async fn full_sync_maps_singles_series_exdates_and_exceptions() {
     assert!(cursor.delta.ends_with("$deltatoken=d1"));
     assert_eq!(cursor.masters, vec!["M1".to_string()]);
     // Ogni richiesta chiede orari UTC (Prefer) e porta il token: verificato dal server che risponde.
-    assert_eq!(seen.lock().unwrap().len(), 4);
+    let seen = seen.lock().unwrap();
+    assert_eq!(seen.len(), 4);
+    // Finestra del primo sync: da 30 giorni prima a 365 dopo.
+    assert!(
+        seen[0].path.contains("startDateTime=2026-09-07"),
+        "{}",
+        seen[0].path
+    );
+    assert!(
+        seen[0].path.contains("endDateTime=2027-10-07"),
+        "{}",
+        seen[0].path
+    );
 }
 
 #[tokio::test]

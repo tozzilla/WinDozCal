@@ -55,6 +55,8 @@ pub struct MicrosoftProvider {
     base: String,
     tokens: TokenSource,
     http: reqwest::Client,
+    /// Orologio per la finestra del primo sync; nei test e' fisso.
+    now: fn() -> DateTime<Utc>,
 }
 
 /// Identita' dell'utente collegato (`GET /me`).
@@ -70,6 +72,7 @@ impl MicrosoftProvider {
             base: GRAPH_BASE.into(),
             tokens: TokenSource::Account(account_id),
             http: reqwest::Client::new(),
+            now: Utc::now,
         }
     }
 
@@ -79,6 +82,7 @@ impl MicrosoftProvider {
             base: base.trim_end_matches('/').into(),
             tokens: TokenSource::Fixed(token.into()),
             http: reqwest::Client::new(),
+            now: tests::fixed_now,
         }
     }
 
@@ -416,7 +420,7 @@ impl CalendarProvider for MicrosoftProvider {
         let (first_url, window_start, window_end, known_masters) = match previous {
             Some(c) => (c.delta, c.window_start, c.window_end, c.masters),
             None => {
-                let now = Utc::now();
+                let now = (self.now)();
                 let start = iso_z(now - Duration::days(WINDOW_PAST_DAYS));
                 let end = iso_z(now + Duration::days(WINDOW_FUTURE_DAYS));
                 let url = format!(
