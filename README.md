@@ -71,7 +71,7 @@ Today you pick between a calendar buried inside an email client, a browser tab, 
 | **Local-first** | Events live in a local SQLite database. The app opens from disk, works offline and syncs in the background. Changes made offline are queued and pushed when you reconnect. |
 | **Week numbers, holidays, moon phases** | ISO week numbers next to the month and in Month view, Italian public holidays and the four main moon phases on each day — all computed on your PC, no subscription calendar needed. |
 | **Fast to use** | Day, Week, Month and Agenda views. Drag to move or resize events. `Ctrl+N` quick add understands *"Dentist Friday 9:30"*, *"Pranzo domani alle 13"* or *"Zahnarzt Freitag 9:30"* — parsed locally, no AI required. |
-| **Feels at home on Windows** | System tray with your next event, native notifications with a **Join** button for Meet, Teams, Zoom and Webex links, light / dark / system theme. |
+| **Feels at home on Windows** | System tray with your next event, native notifications with a **Join** button for Meet, Teams, Zoom and Webex links, light / dark / system theme, 12- or 24-hour clock following Windows. |
 | **Keyboard-driven** | `Ctrl+N` new event · `Ctrl+K` search · `Ctrl+T` today · `D` `W` `M` `A` switch view · `←` `→` navigate. |
 | **Light by design** | Built on Tauri 2 and Rust instead of a bundled browser. |
 

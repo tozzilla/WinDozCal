@@ -11,6 +11,7 @@ import { QuickAdd } from "@/events/QuickAdd";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useLanguageSync } from "@/hooks/useLanguageSync";
 import { useTheme } from "@/hooks/useTheme";
+import { useTimeFormatSync } from "@/hooks/useTimeFormatSync";
 import { useTrayEvents } from "@/hooks/useTrayEvents";
 import { queryClient, useAccounts } from "@/providers/queries";
 import { SettingsPage } from "@/settings/SettingsPage";
@@ -19,6 +20,7 @@ import { useUiStore } from "@/stores/uiStore";
 function Shell() {
   useTheme();
   useLanguageSync();
+  useTimeFormatSync();
   useKeyboardShortcuts();
   useTrayEvents();
   const settingsOpen = useUiStore((s) => s.settingsOpen);

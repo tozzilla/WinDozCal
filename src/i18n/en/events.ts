@@ -105,6 +105,7 @@ export const events: Dictionary["events"] = {
     calendarRequired: "Choose a calendar.",
     weekdayRequired: "Choose at least one day of the week for the repeat.",
     conferenceUrl: "The video conference link must start with http:// or https://.",
+    invalidTime: "Invalid time: type for example 21:30 or 9:30 pm.",
   },
   move: {
     syncedWithGuests: "An event with guests can't be moved out of a synced calendar: for them it would appear deleted and re-created by you.",

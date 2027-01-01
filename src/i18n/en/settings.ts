@@ -54,6 +54,8 @@ export const settings: Dictionary["settings"] = {
     weekStart: "First day of week",
     monday: "Monday",
     sunday: "Sunday",
+    timeFormat: "Time format",
+    timeFormats: { system: "System (Windows)", "12h": "12-hour", "24h": "24-hour" },
     workingHours: "Working hours",
     workingHoursHint: "The grid opens at the start of the working day; hours outside it are dimmed.",
     workStart: "Start of working hours",

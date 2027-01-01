@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { addDays, dayKey, formatTime, formatWeekday, getMonthGrid, getWeekDays, isSameDay } from "@/utils/date";
+import { useTimeFormat } from "@/utils/timeFormat";
 import { isoWeek } from "@/utils/isoWeek";
 import { eventInterval, eventKey, eventsOnDay } from "@/utils/events";
 import { calendarColor } from "./colors";
@@ -16,6 +17,7 @@ const WEEK_COL = "2rem";
 /** Vista mensile compatta (PRD §5): tanti eventi quanti ne contiene la cella, poi "+N altri" porta al giorno. */
 export function MonthView({ date, prefs, events, calendars, annotations, onSelectSlot, onSelectEvent, onShowDay }: CalendarRendererProps) {
   const t = useT();
+  useTimeFormat();
   const today = new Date();
   const grid = getMonthGrid(date, prefs.weekStartsOn);
   const weeks = prefs.showWeekNumbers;

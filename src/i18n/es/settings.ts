@@ -55,6 +55,8 @@ export const settings: PartialDictionary["settings"] = {
     weekStart: "Primer día de la semana",
     monday: "Lunes",
     sunday: "Domingo",
+    timeFormat: "Formato de hora",
+    timeFormats: { system: "Sistema (Windows)", "12h": "12 horas", "24h": "24 horas" },
     workingHours: "Horario laboral",
     workingHoursHint: "La cuadrícula se abre al inicio de la jornada laboral; las horas fuera de ella se atenúan.",
     workStart: "Inicio del horario laboral",

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import type { DayAnnotation } from "@/utils/annotations";
 import { formatTime } from "@/utils/date";
 import type { MoonPhase } from "@/utils/moon";
+import { useTimeFormat } from "@/utils/timeFormat";
 
 /** Disco lunare come appare dall'emisfero nord: contorno = parte illuminata, pieno = ombra. */
 function MoonDisc({ phase, className }: { phase: MoonPhase; className?: string }) {
@@ -20,6 +21,7 @@ function MoonDisc({ phase, className }: { phase: MoonPhase; className?: string }
 /** Icona della fase lunare del giorno, con nome e ora locale accessibili. */
 export function MoonMark({ annotation, className }: { annotation?: DayAnnotation; className?: string }) {
   const t = useT();
+  useTimeFormat();
   const moon = annotation?.moon;
   if (!moon) return null;
   // Il giorno è già assegnato sull'istante esatto; l'ora si arrotonda al minuto come nelle tabelle USNO.

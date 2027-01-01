@@ -1,5 +1,6 @@
 import { dateFormat, useT } from "@/i18n";
 import { addDays, dayKey, formatTime, isSameDay, startOfDay } from "@/utils/date";
+import { useTimeFormat } from "@/utils/timeFormat";
 import { eventInterval, eventKey, eventsOnDay } from "@/utils/events";
 import { cn } from "@/lib/utils";
 import { calendarColor } from "./colors";
@@ -20,6 +21,7 @@ function dayLabel(day: Date, today: Date, t: ReturnType<typeof useT>): string {
 /** Lista cronologica degli eventi futuri, raggruppati per giorno (PRD §5). Oggi mostra solo ciò che non è finito. */
 export function AgendaView({ date, events, calendars, annotations, onSelectEvent }: CalendarRendererProps) {
   const t = useT();
+  const wide = useTimeFormat() === "12h";
   const now = new Date();
   const first = startOfDay(date);
   const groups = Array.from({ length: AGENDA_DAYS }, (_, i) => addDays(first, i))
@@ -55,7 +57,7 @@ export function AgendaView({ date, events, calendars, annotations, onSelectEvent
               onClick={() => onSelectEvent(e)}
               className="flex w-full items-center gap-4 border-b border-grid-line px-1 py-2.5 text-left outline-none hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className={cn("flex w-32 shrink-0 items-baseline gap-1.5 font-bold", e.all_day ? "text-[13px] text-muted-foreground" : "text-[17px]")}>
+              <span className={cn("flex shrink-0 items-baseline gap-1.5 font-bold whitespace-nowrap", wide ? "w-40" : "w-32", e.all_day ? "text-[13px] text-muted-foreground" : "text-[17px]")}>
                 {e.all_day ? (
                   t("calendar.agenda.allDay")
                 ) : (

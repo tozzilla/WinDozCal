@@ -11,6 +11,7 @@ use crate::models::{
     Event, EventStatus, EventSyncStatus, NewAttendee, NewEvent, NewReminder, ProviderKind,
     RemoteEvent, RemoteEventRef, Settings, SyncResult,
 };
+use crate::time_format::TimeFormat;
 
 fn setup() -> Connection {
     let mut conn = Connection::open_in_memory().unwrap();
@@ -789,6 +790,7 @@ fn settings_default_and_roundtrip() {
         show_week_numbers: false,
         holiday_country: Some("IT".into()),
         show_moon_phases: true,
+        time_format: "12h".into(),
     };
     set_settings(&conn, &changed).unwrap();
     assert_eq!(get_settings(&conn).unwrap(), changed);
@@ -797,7 +799,7 @@ fn settings_default_and_roundtrip() {
     let rows: i64 = conn
         .query_row("SELECT COUNT(*) FROM app_settings", [], |r| r.get(0))
         .unwrap();
-    assert_eq!(rows, 12);
+    assert_eq!(rows, 13);
 
     // Flag di stato indipendente dalle impostazioni.
     assert!(!get_flag(&conn, FLAG_TRAY_NOTICE_SHOWN).unwrap());
@@ -811,10 +813,16 @@ fn settings_default_and_roundtrip() {
     assert_eq!(json["start_on_login"], false);
     assert_eq!(json["show_week_numbers"], true);
     assert!(json["holiday_country"].is_null());
+    assert_eq!(json["time_format"], "system");
 
-    // Un JSON senza le chiavi di ADR 024 (frontend precedente) prende i default.
+    // Un JSON senza le chiavi di ADR 024 e 026 (frontend precedente) prende i default.
     let mut legacy = serde_json::to_value(&defaults).unwrap();
-    for key in ["show_week_numbers", "holiday_country", "show_moon_phases"] {
+    for key in [
+        "show_week_numbers",
+        "holiday_country",
+        "show_moon_phases",
+        "time_format",
+    ] {
         legacy.as_object_mut().unwrap().remove(key);
     }
     let parsed: Settings = serde_json::from_value(legacy).unwrap();
@@ -865,6 +873,10 @@ fn settings_reject_out_of_range_and_drop_stale_default_calendar() {
         },
         Settings {
             holiday_country: Some("ITA".into()),
+            ..base.clone()
+        },
+        Settings {
+            time_format: "am/pm".into(),
             ..base.clone()
         },
     ];
@@ -995,30 +1007,30 @@ fn next_event_label_formats_today_other_day_all_day_and_truncation() {
     // 15:30 +02:00 = oggi, ora locale 15:30.
     let today = base("Riunione commerciale", "2026-10-07T15:30:00+02:00", false);
     assert_eq!(
-        crate::tray::next_event_label(&today, now),
+        crate::tray::next_event_label(&today, now, TimeFormat::H24),
         "15:30 Riunione commerciale"
     );
     // Altro giorno: data abbreviata + ora.
     let other = base("Demo", "2026-10-09T08:05:00+02:00", false);
     assert_eq!(
-        crate::tray::next_event_label(&other, now),
+        crate::tray::next_event_label(&other, now, TimeFormat::H24),
         "Fri 09 Oct 08:05 Demo"
     );
     // Il fuso di visualizzazione e' quello di `now`: 23:30 UTC del 7 = 01:30 dell'8 in +02:00.
     let tz = base("Notte", "2026-10-07T23:30:00+00:00", false);
     assert_eq!(
-        crate::tray::next_event_label(&tz, now),
+        crate::tray::next_event_label(&tz, now, TimeFormat::H24),
         "Thu 08 Oct 01:30 Notte"
     );
     // A giornata intera: solo data.
     let all_day = base("Ferie", "2026-10-12T00:00:00+02:00", true);
     assert_eq!(
-        crate::tray::next_event_label(&all_day, now),
+        crate::tray::next_event_label(&all_day, now, TimeFormat::H24),
         "Mon 12 Oct Ferie"
     );
     // Titolo lungo troncato a 40 caratteri (con ellissi).
     let long = base(&"x".repeat(80), "2026-10-07T15:30:00+02:00", false);
-    let label = crate::tray::next_event_label(&long, now);
+    let label = crate::tray::next_event_label(&long, now, TimeFormat::H24);
     assert_eq!(label.chars().count(), "15:30 ".len() + 40);
     assert!(label.ends_with('…'));
 }
@@ -1526,16 +1538,24 @@ fn notification_text_and_service_detection() {
         end_ts: at("2026-10-07T12:40:00Z"),
         conference_url: Some("https://meet.google.com/abc-defg-hij".into()),
     };
-    let (line1, line2) = notification_lines(&due, now);
+    let (line1, line2) = notification_lines(&due, now, TimeFormat::H24);
     assert_eq!(line1, "in 10 minutes · 14:10–14:40");
     assert_eq!(line2.as_deref(), Some("Google Meet"));
+    assert_eq!(
+        notification_lines(&due, now, TimeFormat::H12).0,
+        "in 10 minutes · 2:10 PM–2:40 PM"
+    );
 
     due.start_ts = at("2026-10-07T12:01:00Z");
-    assert!(notification_lines(&due, now).0.starts_with("in 1 minute "));
+    assert!(notification_lines(&due, now, TimeFormat::H24)
+        .0
+        .starts_with("in 1 minute "));
     due.start_ts = at("2026-10-07T11:59:00Z");
-    assert!(notification_lines(&due, now).0.starts_with("now "));
+    assert!(notification_lines(&due, now, TimeFormat::H24)
+        .0
+        .starts_with("now "));
     due.conference_url = None;
-    assert_eq!(notification_lines(&due, now).1, None);
+    assert_eq!(notification_lines(&due, now, TimeFormat::H24).1, None);
 
     assert_eq!(
         conference_service("https://us02web.zoom.us/j/123?pwd=x"),
@@ -2433,6 +2453,17 @@ fn language_setting_and_resolved_language() {
     assert!(set_resolved_language(&conn, "pt").is_err());
     set_resolved_language(&conn, "de").unwrap();
     assert_eq!(get_resolved_language(&conn).unwrap().as_deref(), Some("de"));
+}
+
+#[test]
+fn invalid_stored_time_format_reads_as_system() {
+    let conn = setup();
+    conn.execute(
+        "INSERT INTO app_settings (key, value) VALUES ('time_format', '13h')",
+        [],
+    )
+    .unwrap();
+    assert_eq!(get_settings(&conn).unwrap().time_format, "system");
 }
 
 // ---------------------------------------------------------------------------

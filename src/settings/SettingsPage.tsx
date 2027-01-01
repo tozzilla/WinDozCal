@@ -21,7 +21,7 @@ const THEMES: ThemeMode[] = ["light", "dark", "system"];
 export function SettingsPage() {
   const t = useT();
   const sectionLabel = (s: Section) => t(`settings.sections.${s.toLowerCase()}` as TKey);
-  const [section, setSection] = useState<Section>("Appearance");
+  const [section, setSection] = useState<Section>("General");
   const { theme, setTheme, compact, setCompact, glass, setGlass, setSettingsOpen } = useUiStore();
 
   return (

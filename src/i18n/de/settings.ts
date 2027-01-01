@@ -55,6 +55,8 @@ export const settings: PartialDictionary["settings"] = {
     weekStart: "Erster Tag der Woche",
     monday: "Montag",
     sunday: "Sonntag",
+    timeFormat: "Zeitformat",
+    timeFormats: { system: "System (Windows)", "12h": "12 Stunden", "24h": "24 Stunden" },
     workingHours: "Arbeitszeiten",
     workingHoursHint: "Das Raster öffnet sich zu Beginn des Arbeitstags; Stunden außerhalb werden abgedunkelt.",
     workStart: "Beginn der Arbeitszeit",

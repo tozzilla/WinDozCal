@@ -7,6 +7,7 @@ import { useEditorStore } from "@/stores/editorStore";
 import { useUiStore } from "@/stores/uiStore";
 import type { Event } from "@/types";
 import { formatTime, parseEventDate } from "@/utils/date";
+import { useTimeFormat } from "@/utils/timeFormat";
 
 function when(e: Event): string {
   const start = parseEventDate(e.start);
@@ -17,6 +18,7 @@ function when(e: Event): string {
 /** Ricerca locale `Ctrl + K` (PRD §24): titolo, descrizione, luogo e partecipanti, senza rete. */
 export function SearchPanel() {
   const t = useT();
+  useTimeFormat();
   const { searchOpen, setSearchOpen, setCurrentDate } = useUiStore();
   const openExisting = useEditorStore((s) => s.openExisting);
   const [query, setQuery] = useState("");

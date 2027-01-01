@@ -55,6 +55,8 @@ export const settings: PartialDictionary["settings"] = {
     weekStart: "Premier jour de la semaine",
     monday: "Lundi",
     sunday: "Dimanche",
+    timeFormat: "Format de l'heure",
+    timeFormats: { system: "Système (Windows)", "12h": "12 heures", "24h": "24 heures" },
     workingHours: "Horaires de travail",
     workingHoursHint: "La grille s'ouvre au début de la journée de travail ; les heures en dehors sont atténuées.",
     workStart: "Début des horaires de travail",

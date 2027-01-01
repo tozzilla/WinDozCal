@@ -14,10 +14,15 @@ import {
   useRetryFailedEvents,
   useSyncNow,
 } from "@/providers/queries";
+import { formatTime } from "@/utils/date";
+import { useTimeFormat } from "@/utils/timeFormat";
+
+const lastSync = (d: Date) => `${dateFormat({ dateStyle: "short" }).format(d)}, ${formatTime(d)}`;
 
 /** Sezione Accounts (PRD §34): account collegati con sync, reconnect e disconnect; aggiunta di un account Google, Microsoft o CalDAV. */
 export function AccountsSettings() {
   const t = useT();
+  useTimeFormat();
   const { data: accounts = [] } = useAccounts();
   const { data: calendars = [] } = useCalendars();
   const connect = useConnectMicrosoft();
@@ -65,7 +70,7 @@ export function AccountsSettings() {
                 {a.provider === "caldav" && a.server_url && `${a.server_url} · `}
                 {a.provider === "local"
                   ? t("accounts.localOnly")
-                  : `${hasKey(`accounts.status.${a.sync_status}`) ? t(`accounts.status.${a.sync_status}` as TKey) : a.sync_status}${a.last_sync ? ` · ${t("accounts.lastSync", { date: dateFormat({ dateStyle: "short", timeStyle: "short" }).format(new Date(a.last_sync)) })}` : ""}`}
+                  : `${hasKey(`accounts.status.${a.sync_status}`) ? t(`accounts.status.${a.sync_status}` as TKey) : a.sync_status}${a.last_sync ? ` · ${t("accounts.lastSync", { date: lastSync(new Date(a.last_sync)) })}` : ""}`}
               </div>
             </div>
             {a.provider !== "local" && confirming !== a.id && passwordFor !== a.id && (

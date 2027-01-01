@@ -99,10 +99,17 @@ pub struct Settings {
     /// Fasi lunari sui giorni (ADR 024).
     #[serde(default)]
     pub show_moon_phases: bool,
+    /// Formato delle ore (ADR 026): `system` (ora breve di Windows), `12h` o `24h`.
+    #[serde(default = "default_time_format")]
+    pub time_format: String,
 }
 
 fn default_true() -> bool {
     true
+}
+
+fn default_time_format() -> String {
+    "system".into()
 }
 
 impl Default for Settings {
@@ -120,6 +127,7 @@ impl Default for Settings {
             show_week_numbers: true,
             holiday_country: None,
             show_moon_phases: false,
+            time_format: default_time_format(),
         }
     }
 }

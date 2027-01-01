@@ -1,4 +1,4 @@
-//! System tray (PRD 26-27). OS integration: unico modulo (con credentials e notifications) che
+//! System tray (PRD 26-27). OS integration: unico modulo (con credentials, notifications e time_format) che
 //! puo' contenere codice dipendente dalla piattaforma.
 //!
 //! Menu: Open / Next event (dinamico) / New Event / Sync now / Quit. La voce "Next event" e'
@@ -25,6 +25,7 @@ use crate::error::AppResult;
 use crate::i18n::{self, Key};
 use crate::models::Event;
 use crate::state::AppState;
+use crate::time_format::{self, TimeFormat};
 use crate::timeutil::parse_ts;
 use crate::tray_icon::{self, day_icon_rgba};
 
@@ -233,7 +234,7 @@ pub fn refresh_next_event(app: &AppHandle) {
 
     let (text, id) = match &next {
         Some(event) => (
-            next_event_label(event, now.fixed_offset()),
+            next_event_label(event, now.fixed_offset(), time_format::current()),
             Some(event.id.clone()),
         ),
         None => (i18n::text(Key::TrayNoUpcoming).to_string(), None),
@@ -286,14 +287,19 @@ pub fn spawn_refresh_loop(app: AppHandle) {
     });
 }
 
-/// Testo della voce: `HH:MM Titolo` se l'evento e' oggi, altrimenti `Wed 07 Oct HH:MM Titolo`;
+/// Testo della voce: `ora Titolo` se l'evento e' oggi, altrimenti `Wed 07 Oct ora Titolo`;
 /// per gli eventi a giornata intera solo la data (`Wed 07 Oct Titolo`). Titolo troncato a 40 caratteri.
-/// Giorno e mese sono nella lingua corrente. `now` porta il fuso locale di riferimento.
-pub fn next_event_label(event: &Event, now: DateTime<FixedOffset>) -> String {
-    next_event_label_in(i18n::current(), event, now)
+/// Giorno e mese sono nella lingua corrente, l'ora nel formato `format`. `now` porta il fuso locale di riferimento.
+pub fn next_event_label(event: &Event, now: DateTime<FixedOffset>, format: TimeFormat) -> String {
+    next_event_label_in(i18n::current(), event, now, format)
 }
 
-fn next_event_label_in(lang: &str, event: &Event, now: DateTime<FixedOffset>) -> String {
+fn next_event_label_in(
+    lang: &str,
+    event: &Event,
+    now: DateTime<FixedOffset>,
+    format: TimeFormat,
+) -> String {
     let title = truncate(&event.title, MAX_TITLE_CHARS);
     let Ok(start_ts) = parse_ts(&event.start) else {
         return title;
@@ -312,9 +318,9 @@ fn next_event_label_in(lang: &str, event: &Event, now: DateTime<FixedOffset>) ->
     let when = if event.all_day {
         date
     } else if start.date_naive() == now.date_naive() {
-        start.format("%H:%M").to_string()
+        time_format::format_time(format, start)
     } else {
-        format!("{date} {}", start.format("%H:%M"))
+        format!("{date} {}", time_format::format_time(format, start))
     };
     format!("{when} {title}")
 }
@@ -348,16 +354,37 @@ mod tests {
         let now = DateTime::parse_from_rfc3339("2026-10-07T09:00:00+02:00").unwrap();
         let other_day = event("2026-10-09T08:05:00+02:00", false);
         assert_eq!(
-            next_event_label_in("en", &other_day, now),
+            next_event_label_in("en", &other_day, now, TimeFormat::H24),
             "Fri 09 Oct 08:05 Demo"
         );
         assert_eq!(
-            next_event_label_in("it", &other_day, now),
+            next_event_label_in("it", &other_day, now, TimeFormat::H24),
             "ven 09 ott 08:05 Demo"
         );
         let all_day = event("2026-10-09T00:00:00+02:00", true);
-        assert_eq!(next_event_label_in("de", &all_day, now), "Fr 09 Okt Demo");
+        assert_eq!(
+            next_event_label_in("de", &all_day, now, TimeFormat::H24),
+            "Fr 09 Okt Demo"
+        );
         let today = event("2026-10-07T15:30:00+02:00", false);
-        assert_eq!(next_event_label_in("fr", &today, now), "15:30 Demo");
+        assert_eq!(
+            next_event_label_in("fr", &today, now, TimeFormat::H24),
+            "15:30 Demo"
+        );
+    }
+
+    #[test]
+    fn next_event_label_uses_the_requested_time_format() {
+        let now = DateTime::parse_from_rfc3339("2026-10-07T09:00:00+02:00").unwrap();
+        let today = event("2026-10-07T15:30:00+02:00", false);
+        assert_eq!(
+            next_event_label_in("it", &today, now, TimeFormat::H12),
+            "3:30 PM Demo"
+        );
+        let other_day = event("2026-10-09T08:05:00+02:00", false);
+        assert_eq!(
+            next_event_label_in("it", &other_day, now, TimeFormat::H12),
+            "ven 09 ott 8:05 AM Demo"
+        );
     }
 }

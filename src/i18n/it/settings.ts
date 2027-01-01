@@ -52,6 +52,8 @@ export const settings = {
     weekStart: "Primo giorno della settimana",
     monday: "Lunedì",
     sunday: "Domenica",
+    timeFormat: "Formato orario",
+    timeFormats: { system: "Sistema (Windows)", "12h": "12 ore", "24h": "24 ore" },
     workingHours: "Orario di lavoro",
     workingHoursHint: "La griglia si apre all'inizio dell'orario; le ore fuori orario sono attenuate.",
     workStart: "Inizio dell'orario di lavoro",

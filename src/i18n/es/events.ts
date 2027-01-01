@@ -106,6 +106,7 @@ export const events: PartialDictionary["events"] = {
     calendarRequired: "Elige un calendario.",
     weekdayRequired: "Elige al menos un día de la semana para la repetición.",
     conferenceUrl: "El enlace de la videoconferencia debe empezar por http:// o https://.",
+    invalidTime: "Hora no válida: escribe por ejemplo 21:30 o 9:30 pm.",
   },
   move: {
     syncedWithGuests: "Un evento con invitados no se puede sacar de un calendario sincronizado: para ellos aparecería eliminado y vuelto a crear por ti.",

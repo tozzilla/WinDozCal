@@ -9,12 +9,14 @@ import { useEditorStore } from "@/stores/editorStore";
 import { useUiStore } from "@/stores/uiStore";
 import type { Event } from "@/types";
 import { formatTime, toIsoWithOffset } from "@/utils/date";
+import { useTimeFormat } from "@/utils/timeFormat";
 import { occurrenceRef } from "@/utils/events";
 import { buildAnnotations } from "@/utils/annotations";
 
 /** Collega store, Calendar Service e renderer: conosce solo l'interfaccia `CalendarRenderer`. */
 export function CalendarSurface() {
   const t = useT();
+  useTimeFormat();
   const { view, currentDate, compact, setView, setCurrentDate, setNotice } = useUiStore();
   const { openNew, openExisting } = useEditorStore();
   const settings = usePreferences();

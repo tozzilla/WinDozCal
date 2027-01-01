@@ -46,6 +46,10 @@ export const fetchEventDetail = (eventId: string) =>
 
 export const useSettings = () => useQuery({ queryKey: keys.settings, queryFn: () => calendarService.getSettings() });
 
+/** Formato dell'ora breve di Windows (ADR 026): un cambio in Windows vale dal riavvio dell'app. */
+export const useSystemTimeFormat = () =>
+  useQuery({ queryKey: ["system-time-format"], queryFn: () => calendarService.systemTimeFormat(), staleTime: Infinity });
+
 /** Preferenze di calendario sempre disponibili: i default finché il backend non risponde. */
 export function usePreferences(): Settings {
   return useSettings().data ?? DEFAULT_SETTINGS;

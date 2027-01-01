@@ -8,12 +8,14 @@ import { useEditorStore } from "@/stores/editorStore";
 import { useUiStore } from "@/stores/uiStore";
 import { formatTime, localTimezone, toIsoWithOffset } from "@/utils/date";
 import { parseQuickAdd } from "@/utils/quickAdd";
+import { useTimeFormat } from "@/utils/timeFormat";
 
 const dayFormat = () => dateFormat({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 /** Quick Add `Ctrl + N` (PRD §8, ADR 012): testo libero it/en, anteprima, Invio per creare. */
 export function QuickAdd() {
   const t = useT();
+  useTimeFormat();
   const { quickAddOpen, setQuickAddOpen, setCurrentDate, setNotice } = useUiStore();
   const openNew = useEditorStore((s) => s.openNew);
   const { data: calendars = [] } = useCalendars();

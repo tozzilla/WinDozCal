@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import type { Event } from "@/types";
-import { addDays, dayKey, formatTime, formatWeekday, isSameDay, startOfDay, toIsoWithOffset } from "@/utils/date";
+import { addDays, dayKey, formatHour, formatTime, formatWeekday, isSameDay, startOfDay, toIsoWithOffset } from "@/utils/date";
+import { useTimeFormat } from "@/utils/timeFormat";
 import { eventInterval, eventKey, eventsOnDay } from "@/utils/events";
 import { calendarColor } from "./colors";
 import { clickRange, slotRange } from "./drag";
@@ -70,6 +71,8 @@ function allDayRows(events: Event[], days: Date[]) {
 /** Griglia oraria condivisa da Giorno e Settimana: palinsesto con banda IN ONDA, eventi affiancati, drag & drop. */
 export function TimeGrid({ days, prefs, events, calendars, annotations, onSelectSlot, onSelectEvent, onChangeEventTime, onNotice }: TimeGridProps) {
   const t = useT();
+  // A 12 ore il testo è più largo: dove lo spazio è poco si stringe (ADR 026).
+  const wide = useTimeFormat() === "12h";
   const HOUR_HEIGHT = prefs.compact ? COMPACT_HOUR_HEIGHT : STANDARD_HOUR_HEIGHT;
   const now = useNow();
   const scroller = useRef<HTMLDivElement>(null);
@@ -199,7 +202,7 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
           <div className="w-16 shrink-0">
             {HOURS.map((h) => (
               <div key={h} className="pt-0.5 pr-2 text-right text-[15px] leading-none font-bold" style={{ height: HOUR_HEIGHT }}>
-                {`${String(h).padStart(2, "0")}:00`}
+                {formatHour(h)}
               </div>
             ))}
           </div>
@@ -234,7 +237,10 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
                   {creating?.day === days.indexOf(day) && (
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-1 z-20 rounded-[4px] border-2 border-dashed border-primary/60 bg-primary/8 px-2 pt-1 text-[13px] font-bold"
+                      className={cn(
+                        "pointer-events-none absolute inset-x-1 z-20 rounded-[4px] border-2 border-dashed border-primary/60 bg-primary/8 px-2 pt-1 text-[13px] font-bold",
+                        wide && "@max-[150px]:px-1 @max-[150px]:text-[11px]",
+                      )}
                       style={{
                         top: ((creating.start.getTime() - dayStart.getTime()) / 3_600_000) * HOUR_HEIGHT + 1,
                         height: ((creating.end.getTime() - creating.start.getTime()) / 3_600_000) * HOUR_HEIGHT - 3,
@@ -291,16 +297,16 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
                         )}
                         {oneLine ? (
                           <div className="truncate">
-                            <span className="font-bold">{formatTime(start)}</span>{" "}
+                            <span className={cn("font-bold", wide && "@max-[96px]:text-[11px]")}>{formatTime(start)}</span>{" "}
                             <EventIcon name={e.icon} className="inline size-3.5 align-[-2px]" /> <span className="font-semibold">{e.title}</span>
                           </div>
                         ) : (
                           <>
                             <div className="flex items-center gap-1 text-[13px] font-bold text-foreground/75">
                               {mark && <span aria-hidden className={cn("hidden size-2 shrink-0 rounded-full @max-[96px]:inline-block", mark === "next" ? "bg-primary" : "bg-onair")} />}
-                              <span>
+                              <span className={cn(wide && "@max-[96px]:text-[11px]")}>
                                 {formatTime(start)}
-                                <span className="@max-[96px]:hidden">–{formatTime(end)}</span>
+                                <span className={wide ? "@max-[136px]:hidden" : "@max-[96px]:hidden"}>–{formatTime(end)}</span>
                               </span>
                             </div>
                             <div className="line-clamp-3 font-semibold break-words @max-[96px]:text-[11px]">
@@ -327,7 +333,7 @@ export function TimeGrid({ days, prefs, events, calendars, annotations, onSelect
           {todayVisible && (
             <div aria-hidden className="pointer-events-none">
               <div className="now-band absolute right-0 left-16 z-[3] h-[3px] -translate-y-1/2 bg-onair" style={{ top: nowTop }} />
-              <span style={{ top: nowTop }} className="now-tag absolute left-0.5 z-10 flex -translate-y-1/2 items-center gap-1 rounded-[3px] bg-onair px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] whitespace-nowrap text-onair-foreground">
+              <span style={{ top: nowTop }} className={cn("now-tag absolute left-0.5 z-10 flex -translate-y-1/2 items-center gap-1 rounded-[3px] bg-onair py-0.5 text-[10px] font-bold whitespace-nowrap text-onair-foreground", wide ? "px-1" : "px-1.5 tracking-[0.06em]")}>
                 <span className="onair-tally size-1.5 rounded-full bg-onair-foreground" />
                 {t("calendar.nowMarker", { time: formatTime(now) })}
               </span>

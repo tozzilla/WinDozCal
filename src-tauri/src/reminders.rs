@@ -21,6 +21,7 @@ use crate::db::repo::{self, event_from_row, EVENT_COLS, EVENT_COL_COUNT};
 use crate::error::AppResult;
 use crate::models::Event;
 use crate::state::AppState;
+use crate::time_format::{self, TimeFormat};
 use crate::timeutil::{now_iso, parse_ts};
 
 const CHECK_INTERVAL: Duration = Duration::from_secs(30);
@@ -171,9 +172,13 @@ pub fn conference_service(url: &str) -> Option<&'static str> {
     }
 }
 
-/// Corpo della notifica: `in N minutes` / `now`, orario `HH:MM–HH:MM` nel fuso di `now`, e il
-/// nome del servizio se c'e' un link di videoconferenza.
-pub fn notification_lines(r: &DueReminder, now: DateTime<FixedOffset>) -> (String, Option<String>) {
+/// Corpo della notifica: `in N minutes` / `now`, orario `inizio–fine` nel fuso di `now` e
+/// nel formato `format`, e il nome del servizio se c'e' un link di videoconferenza.
+pub fn notification_lines(
+    r: &DueReminder,
+    now: DateTime<FixedOffset>,
+    format: TimeFormat,
+) -> (String, Option<String>) {
     let remaining = r.start_ts - now.timestamp();
     // Testo nella lingua dell'interfaccia (ADR 022): "ora", "tra 1 minuto", "tra N minuti".
     let when = crate::i18n::reminder_when(((remaining + 59) / 60).max(0));
@@ -181,7 +186,7 @@ pub fn notification_lines(r: &DueReminder, now: DateTime<FixedOffset>) -> (Strin
         now.offset()
             .timestamp_opt(ts, 0)
             .single()
-            .map(|d| d.format("%H:%M").to_string())
+            .map(|d| time_format::format_time(format, d))
             .unwrap_or_default()
     };
     let line1 = format!("{when} · {}–{}", local(r.start_ts), local(r.end_ts));
@@ -227,7 +232,8 @@ fn tick(app: &AppHandle) {
             tracing::warn!(error = %err, "cannot record fired reminder");
             continue;
         }
-        let (line1, line2) = notification_lines(&reminder, now.fixed_offset());
+        let (line1, line2) =
+            notification_lines(&reminder, now.fixed_offset(), time_format::current());
         tracing::debug!(event_id = %reminder.event_id, "showing reminder");
         if let Err(err) =
             crate::notifications::show_reminder(app, &reminder, &line1, line2.as_deref())

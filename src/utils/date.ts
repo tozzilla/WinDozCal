@@ -1,4 +1,5 @@
 import { dateFormat } from "@/i18n";
+import { getTimeFormat } from "./timeFormat";
 
 /** Primo giorno della settimana: 0 = domenica, 1 = lunedì (default PRD, locale IT). */
 export type WeekStart = 0 | 1;
@@ -40,6 +41,8 @@ export function isSameDay(a: Date, b: Date): boolean {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
+const pad = (n: number) => String(n).padStart(2, "0");
+const meridiem = (h: number) => (h % 24 < 12 ? "AM" : "PM");
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function formatMonthYear(d: Date, month: "long" | "short" = "long"): string {
@@ -50,15 +53,28 @@ export function formatWeekday(d: Date, style: "short" | "long" = "short"): strin
   return capitalize(dateFormat({ weekday: style }).format(d));
 }
 
+/**
+ * Ora nel formato attivo (ADR 026), da minuti dalla mezzanotte: "09:30" o "9:30 AM", uguale in tutte le lingue.
+ * 1440 (fine giornata) è "24:00" a 24 ore e "12:00 AM" a 12.
+ */
+export function formatMinutes(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const mm = pad(minutes % 60);
+  return getTimeFormat() === "24h" ? `${pad(h)}:${mm}` : `${h % 12 || 12}:${mm} ${meridiem(h)}`;
+}
+
 export function formatTime(d: Date): string {
-  return dateFormat({ hour: "2-digit", minute: "2-digit" }).format(d);
+  return formatMinutes(d.getHours() * 60 + d.getMinutes());
+}
+
+/** Etichetta di un'ora intera sull'asse della griglia: "09:00" o "9 AM". */
+export function formatHour(h: number): string {
+  return getTimeFormat() === "24h" ? `${pad(h)}:00` : `${h % 12 || 12} ${meridiem(h)}`;
 }
 
 export function localTimezone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** ISO 8601 con offset locale, es. `2026-10-06T09:00:00+02:00` (formato dei campi `start`/`end`). */
 export function toIsoWithOffset(d: Date): string {

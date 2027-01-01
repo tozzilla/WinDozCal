@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { inputClass, labelClass } from "@/components/ui/field";
+import { TimeField } from "@/components/ui/time-field";
 import { dateFormat, errorText, useT } from "@/i18n";
 import { openExternal } from "@/providers/externalLinks";
 import {
@@ -64,6 +65,7 @@ export function EventEditor() {
   /** Salvataggio di un'occorrenza in attesa della scelta della portata. */
   const [choosingScope, setChoosingScope] = useState(false);
   const initialised = useRef(false);
+  const form = useRef<HTMLFormElement>(null);
   // Occorrenza di una serie (espansa o eccezione): il dettaglio è quello della serie o dell'eccezione;
   // per un'eccezione serve anche la serie, da cui vengono la regola e "tutta la serie".
   const ref = event ? occurrenceRef(event) : null;
@@ -181,6 +183,8 @@ export function EventEditor() {
 
   const saveWithScope = async (scope: SeriesScope) => {
     if (!ref || !detail.data) return;
+    // La scelta della portata non è un invio del modulo: i campi si possono ancora cambiare e vanno ricontrollati.
+    if (!form.current?.reportValidity()) return;
     try {
       await saveOccurrence.mutateAsync({
         ref,
@@ -211,6 +215,7 @@ export function EventEditor() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center scrim bg-rail/45 p-4" onClick={onBackdropClick}>
       <form
+        ref={form}
         onSubmit={submit}
         className="flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-[8px] border panel bg-popover text-popover-foreground shadow-[0_18px_48px_rgb(16_20_42/0.28)]"
         style={{ borderTop: `5px solid ${draft.color ?? calendars.find((c) => c.id === draft.calendarId)?.color ?? "var(--border)"}` }}
@@ -257,10 +262,10 @@ export function EventEditor() {
               <input type="date" required value={draft.date} onChange={(e) => set("date", e.target.value)} className={inputClass} />
             </Field>
             <Field label={t("events.editor.startTime")}>
-              <input type="time" disabled={draft.allDay} value={draft.startTime} onChange={(e) => set("startTime", e.target.value)} className={inputClass} />
+              <TimeField disabled={draft.allDay} value={draft.startTime} onChange={(v) => set("startTime", v)} invalidMessage={t("events.validation.invalidTime")} />
             </Field>
             <Field label={t("events.editor.endTime")}>
-              <input type="time" disabled={draft.allDay} value={draft.endTime} onChange={(e) => set("endTime", e.target.value)} className={inputClass} />
+              <TimeField disabled={draft.allDay} value={draft.endTime} onChange={(v) => set("endTime", v)} invalidMessage={t("events.validation.invalidTime")} />
             </Field>
           </div>
 

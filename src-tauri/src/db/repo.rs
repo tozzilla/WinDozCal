@@ -598,10 +598,13 @@ const KEY_LANGUAGE: &str = "language";
 const KEY_SHOW_WEEK_NUMBERS: &str = "show_week_numbers";
 const KEY_HOLIDAY_COUNTRY: &str = "holiday_country";
 const KEY_SHOW_MOON_PHASES: &str = "show_moon_phases";
+const KEY_TIME_FORMAT: &str = "time_format";
 /// Lingua effettiva comunicata dal frontend (ADR 022), usata da tray e notifiche all'avvio.
 const KEY_RESOLVED_LANGUAGE: &str = "resolved_language";
 /// Valori ammessi per `Settings.language`.
 pub const LANGUAGES: [&str; 6] = ["system", "it", "en", "es", "fr", "de"];
+/// Valori ammessi per `Settings.time_format` (ADR 026).
+pub const TIME_FORMATS: [&str; 3] = ["system", "12h", "24h"];
 /// Durate ammesse per i nuovi eventi, in minuti.
 pub const DEFAULT_DURATIONS: [u16; 6] = [15, 30, 45, 60, 90, 120];
 /// Flag: la notifica "ancora attivo nel tray" e' gia' stata mostrata.
@@ -671,6 +674,9 @@ pub fn get_settings(conn: &Connection) -> AppResult<Settings> {
         show_week_numbers: get_bool(conn, KEY_SHOW_WEEK_NUMBERS, default.show_week_numbers)?,
         holiday_country: get_value(conn, KEY_HOLIDAY_COUNTRY)?.filter(|v| is_country_code(v)),
         show_moon_phases: get_bool(conn, KEY_SHOW_MOON_PHASES, default.show_moon_phases)?,
+        time_format: get_value(conn, KEY_TIME_FORMAT)?
+            .filter(|v| TIME_FORMATS.contains(&v.as_str()))
+            .unwrap_or(default.time_format),
     };
     if validate_preferences(&settings).is_err() {
         settings = Settings {
@@ -716,6 +722,9 @@ fn validate_preferences(s: &Settings) -> Result<(), String> {
         .is_some_and(|c| !is_country_code(c))
     {
         return Err("holiday_country must be a two-letter uppercase country code".into());
+    }
+    if !TIME_FORMATS.contains(&s.time_format.as_str()) {
+        return Err(format!("time_format must be one of {TIME_FORMATS:?}"));
     }
     if !DEFAULT_DURATIONS.contains(&s.default_duration) {
         return Err(format!(
@@ -782,6 +791,7 @@ pub fn set_settings(conn: &Connection, settings: &Settings) -> AppResult<()> {
         KEY_SHOW_MOON_PHASES,
         &settings.show_moon_phases.to_string(),
     )?;
+    set_value(&tx, KEY_TIME_FORMAT, &settings.time_format)?;
     tx.commit()?;
     Ok(())
 }

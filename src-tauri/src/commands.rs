@@ -511,7 +511,7 @@ pub async fn get_settings(state: State<'_, AppState>) -> AppResult<Settings> {
 
 /// Salva le impostazioni e le applica subito: se `start_on_login` cambia registra o rimuove l'avvio
 /// automatico di Windows (voce `Run` con l'argomento `--autostart`). Valori fuori dai limiti o un rifiuto
-/// dell'OS: nulla viene salvato.
+/// dell'OS: nulla viene salvato. Il formato orario (ADR 026) vale subito per tray e notifiche.
 // TODO(verify-compile): `app.autolaunch().enable()/disable()` di tauri-plugin-autostart 2.7.
 #[tauri::command]
 pub async fn update_settings(
@@ -534,7 +534,17 @@ pub async fn update_settings(
         result.map_err(|err| AppError::Internal(format!("autostart update failed: {err}")))?;
     }
     state.db.with(|conn| repo::set_settings(conn, &settings))?;
+    if current.time_format != settings.time_format {
+        crate::time_format::set_current(&settings.time_format);
+        tray::refresh_next_event(&app);
+    }
     state.db.with(|conn| repo::get_settings(conn))
+}
+
+/// Formato dell'ora breve di Windows, `12h` o `24h` (ADR 026): risolve `time_format = system`.
+#[tauri::command]
+pub async fn system_time_format() -> &'static str {
+    crate::time_format::system().as_str()
 }
 
 /// Lingua effettiva dell'interfaccia risolta dal frontend (ADR 022): la salva per l'avvio

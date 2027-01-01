@@ -1,20 +1,22 @@
 import { COMPLETE_LANGUAGES, LANGUAGE_NAMES, errorText, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { useSettings, useUpdateSettings } from "@/providers/queries";
-import { DEFAULT_DURATIONS, LANGUAGES, type LanguageSetting, type Settings } from "@/types";
+import { DEFAULT_DURATIONS, LANGUAGES, TIME_FORMATS, type LanguageSetting, type Settings, type TimeFormatSetting } from "@/types";
 import { inputClass } from "@/components/ui/field";
+import { formatMinutes } from "@/utils/date";
 import { HOLIDAY_COUNTRIES, isHolidayCountry } from "@/utils/holidays";
+import { useTimeFormat } from "@/utils/timeFormat";
 import { FieldRow, SwitchRow } from "./rows";
 
 const selectClass = cn(inputClass, "w-auto bg-card");
 
 /** Orari a passi di 30 minuti, in minuti dalla mezzanotte (limiti in docs/CONTRACT.md). */
 const HALF_HOURS = Array.from({ length: 49 }, (_, i) => i * 30);
-const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 /** Sezione General (PRD §34): avvio, tray e preferenze del calendario. Ogni modifica si salva subito; un errore resta visibile. */
 export function GeneralSettings() {
   const t = useT();
+  useTimeFormat();
   const message = (err: unknown) => (err ? errorText(err) : t("settings.general.unknownError"));
   const { data: settings, isPending, error: loadError } = useSettings();
   const update = useUpdateSettings();
@@ -78,6 +80,21 @@ export function GeneralSettings() {
             <option value={0}>{t("settings.general.sunday")}</option>
           </select>
         </FieldRow>
+        <FieldRow label={t("settings.general.timeFormat")}>
+          <select
+            aria-label={t("settings.general.timeFormat")}
+            className={selectClass}
+            disabled={update.isPending}
+            value={settings.time_format}
+            onChange={(e) => save({ time_format: e.target.value as TimeFormatSetting })}
+          >
+            {TIME_FORMATS.map((f) => (
+              <option key={f} value={f}>
+                {t(`settings.general.timeFormats.${f}`)}
+              </option>
+            ))}
+          </select>
+        </FieldRow>
         <FieldRow label={t("settings.general.workingHours")} description={t("settings.general.workingHoursHint")}>
           <select
             aria-label={t("settings.general.workStart")}
@@ -88,7 +105,7 @@ export function GeneralSettings() {
           >
             {HALF_HOURS.filter((m) => m < settings.work_end).map((m) => (
               <option key={m} value={m}>
-                {hhmm(m)}
+                {formatMinutes(m)}
               </option>
             ))}
           </select>
@@ -102,7 +119,7 @@ export function GeneralSettings() {
           >
             {HALF_HOURS.filter((m) => m > settings.work_start).map((m) => (
               <option key={m} value={m}>
-                {hhmm(m)}
+                {formatMinutes(m)}
               </option>
             ))}
           </select>

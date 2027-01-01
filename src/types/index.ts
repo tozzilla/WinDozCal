@@ -139,7 +139,14 @@ export interface Settings {
   holiday_country: string | null;
   /** Fasi lunari sui giorni (ADR 024). */
   show_moon_phases: boolean;
+  /** Formato delle ore (ADR 026); `system` segue il formato dell'ora breve di Windows. */
+  time_format: TimeFormatSetting;
 }
+
+/** Formato orario effettivo e impostazione (ADR 026). */
+export type TimeFormat = "12h" | "24h";
+export type TimeFormatSetting = "system" | TimeFormat;
+export const TIME_FORMATS: readonly TimeFormatSetting[] = ["system", "12h", "24h"];
 
 /** Lingue dell'interfaccia (ADR 022): `it` e `en` complete, `es`, `fr`, `de` secondarie. */
 export type Language = "it" | "en" | "es" | "fr" | "de";
@@ -160,6 +167,7 @@ export const DEFAULT_SETTINGS: Settings = {
   show_week_numbers: true,
   holiday_country: null,
   show_moon_phases: false,
+  time_format: "system",
 };
 
 /** Durate ammesse per i nuovi eventi (docs/CONTRACT.md). */

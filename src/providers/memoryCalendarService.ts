@@ -295,6 +295,9 @@ export function createMemoryCalendarService(demo = false): CalendarService {
       const valid = id && calendars.some((c) => c.id === id && !c.read_only);
       return { ...settings, default_calendar_id: valid ? id : null };
     },
+    async systemTimeFormat() {
+      return new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12 ? "12h" : "24h";
+    },
     async setUiLanguage() {},
     async appVersion() {
       return "dev";

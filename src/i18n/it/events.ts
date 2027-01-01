@@ -103,6 +103,7 @@ export const events = {
     calendarRequired: "Scegli un calendario.",
     weekdayRequired: "Scegli almeno un giorno della settimana per la ricorrenza.",
     conferenceUrl: "Il link della videoconferenza deve iniziare con http:// o https://.",
+    invalidTime: "Ora non valida: scrivi per esempio 21:30 o 9:30 pm.",
   },
   move: {
     syncedWithGuests: "Un evento con partecipanti non si sposta da un calendario sincronizzato: per loro risulterebbe cancellato e ricreato da te.",

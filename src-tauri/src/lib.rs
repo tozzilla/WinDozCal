@@ -2,7 +2,8 @@
 //!
 //! Layering (PRD 47, docs/CONTRACT.md): commands -> db (SQLite) -> sync -> providers.
 //! `models`, `db`, `sync` e `providers` non contengono codice Windows-specific (PRD 37):
-//! l'integrazione col sistema vive solo in `credentials`, `tray` e `notifications`.
+//! l'integrazione col sistema vive solo in `credentials`, `tray`, `notifications` e
+//! `time_format`.
 
 // Scheletro: molte API (auth, credentials, notifications, modelli) non hanno ancora chiamanti.
 #![allow(dead_code)]
@@ -21,6 +22,7 @@ mod recurrence;
 mod reminders;
 mod state;
 mod sync;
+mod time_format;
 pub mod timeutil;
 mod tray;
 mod tray_icon;
@@ -59,6 +61,7 @@ pub fn run() {
             std::fs::create_dir_all(&data_dir)?;
             let db = db::Db::open(&data_dir.join("windozcal.db"))?;
             let settings = db.with(|conn| db::repo::get_settings(conn))?;
+            time_format::set_current(&settings.time_format);
 
             let sync = sync::spawn(app.handle().clone(), db.clone());
             app.manage(AppState {
@@ -120,6 +123,7 @@ pub fn run() {
             commands::open_log_folder,
             commands::get_settings,
             commands::update_settings,
+            commands::system_time_format,
             commands::check_update,
             commands::install_update,
         ])

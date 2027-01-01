@@ -1,4 +1,4 @@
-import type { Account, Calendar, Event, EventDetail, Language, NewAttendee, NewEvent, NewReminder, ProviderAvailability, Settings, UpdateInfo } from "@/types";
+import type { Account, Calendar, Event, EventDetail, Language, NewAttendee, NewEvent, NewReminder, ProviderAvailability, Settings, TimeFormat, UpdateInfo } from "@/types";
 import { createMemoryCalendarService } from "./memoryCalendarService";
 import { tauriCalendarService } from "./tauriCalendarService";
 
@@ -67,6 +67,8 @@ export interface CalendarService {
   getSettings(): Promise<Settings>;
   /** Applica subito (il backend registra o rimuove l'avvio automatico) e restituisce lo stato salvato. */
   updateSettings(settings: Settings): Promise<Settings>;
+  /** Formato dell'ora breve di Windows (ADR 026). */
+  systemTimeFormat(): Promise<TimeFormat>;
   /** Lingua effettiva dell'interfaccia (ADR 022): il backend la usa per tray e notifiche. */
   setUiLanguage(lang: Language): Promise<void>;
   /** Versione installata dell'app. */

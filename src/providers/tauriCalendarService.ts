@@ -1,6 +1,6 @@
 import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
-import type { Account, Calendar, Event, EventDetail, Language, ProviderAvailability, Settings, UpdateInfo } from "@/types";
+import type { Account, Calendar, Event, EventDetail, Language, ProviderAvailability, Settings, TimeFormat, UpdateInfo } from "@/types";
 import type { CalendarService } from "./calendarService";
 
 // Argomenti in camelCase lato JS (convenzione Tauri 2); i nomi dei comandi sono quelli di docs/CONTRACT.md.
@@ -38,6 +38,7 @@ export const tauriCalendarService: CalendarService = {
   openLogFolder: () => invoke<void>("open_log_folder"),
   getSettings: () => invoke<Settings>("get_settings"),
   updateSettings: (settings) => invoke<Settings>("update_settings", { settings }),
+  systemTimeFormat: () => invoke<TimeFormat>("system_time_format"),
   setUiLanguage: (lang: Language) => invoke<void>("set_ui_language", { lang }),
   appVersion: () => getVersion(),
   checkUpdate: () => invoke<UpdateInfo | null>("check_update"),

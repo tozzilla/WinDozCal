@@ -4,7 +4,7 @@ Punto di ingresso per ogni sessione. Leggere prima di pianificare; aggiornare do
 
 ## Stato attuale (1 gen 2027)
 
-Release v0.7.0 (31 dic 2026): finestra in vetro, pannelli satinati ed effetti di luce (ADR 025); la 0.6.3 ha portato la rifinitura grafica. Prima: v0.6.0-0.6.2 (numero della settimana, festività, fasi lunari, icona del tray con il giorno, nuova icona dell'app), v0.5.4 (Google Calendar, CalDAV, cinque lingue). Fase 2 completata con v0.4.0 (aperta la verifica Microsoft con account reale). Test: frontend 103/103, Rust 145/145.
+Release v0.8.0 (1 gen 2027): formato orario a 12 o 24 ore (ADR 026) e Impostazioni aperte su Generale, dall'issue #2; restano da decidere, della stessa issue, la rotella del mouse nel Mese e il promemoria predefinito. Prima, v0.7.0 (31 dic 2026): finestra in vetro, pannelli satinati ed effetti di luce (ADR 025); la 0.6.3 ha portato la rifinitura grafica. Ancora prima: v0.6.0-0.6.2 (numero della settimana, festività, fasi lunari, icona del tray con il giorno, nuova icona dell'app), v0.5.4 (Google Calendar, CalDAV, cinque lingue). Fase 2 completata con v0.4.0 (aperta la verifica Microsoft con account reale). Test: frontend 138/138, Rust 151/151.
 
 ### Seguiti aperti dai piani archiviati
 
@@ -30,7 +30,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | Documento | Contenuto |
 |---|---|
 | [System/architecture.md](System/architecture.md) | Layering, flusso dati local-first, mappa directory |
-| [System/decisions/](System/decisions/) | ADR 001-025 (stato in ciascun file) |
+| [System/decisions/](System/decisions/) | ADR 001-026 (stato in ciascun file) |
 | [Tasks/fase-1.md](Tasks/fase-1.md) | Piano a stage Fase 1 (PRD §42) |
 | [Tasks/completed/fase-2.md](Tasks/completed/fase-2.md) | Fase 2 (PRD §43), completata con v0.4.0 (aperta la verifica Microsoft con account reale) |
 | [Tasks/fase-3.md](Tasks/fase-3.md) | Bozza Fase 3 (§44) |
@@ -72,6 +72,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | 023 | CalDAV: priorità e perimetro | Proposto |
 | 024 | Numero della settimana, festività nazionali, fasi lunari (estende il PRD) | Accettato |
 | 025 | Trasparenze ed effetti di luce (aggiorna ADR 016) | Accettato |
+| 026 | Formato orario a 12 o 24 ore (estende il PRD) | Accettato |
 
 "Accettato" = deriva direttamente dal PRD. Nuovo ADR: numero successivo, formato Contesto / Decisione / Conseguenze / Stato.
 

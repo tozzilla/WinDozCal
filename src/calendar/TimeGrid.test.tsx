@@ -1,9 +1,10 @@
 import { NO_ANNOTATIONS } from "@/utils/annotations";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { WeekView } from "./WeekView";
 import { toIsoWithOffset } from "@/utils/date";
+import { setTimeFormat } from "@/utils/timeFormat";
 import type { Event } from "@/types";
 import type { ViewPrefs } from "./types";
 
@@ -17,6 +18,8 @@ const ev = (id: string, h: number, rule: string | null = null): Event => ({
 });
 
 const PREFS: ViewPrefs = { weekStartsOn: 1, workStart: 540, workEnd: 1080, defaultDuration: 60, compact: false, showWeekNumbers: false };
+
+afterEach(() => setTimeFormat("24h"));
 
 describe("TimeGrid", () => {
   it("rende eventi sovrapposti affiancati e gestisce drag e clic", async () => {
@@ -130,5 +133,23 @@ describe("TimeGrid", () => {
     // Fasce fuori orario: fino alle 08:00 e dalle 17:00.
     const veils = [...column.querySelectorAll<HTMLElement>(".bg-off-hours")];
     expect([veils[0].style.height, veils[1].style.top]).toEqual([`${8 * 48}px`, `${17 * 48}px`]);
+  });
+
+  it("al cambio di formato asse ed eventi si riscrivono a 12 ore", async () => {
+    const host = document.createElement("div");
+    const noop = () => {};
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <WeekView date={new Date(2026, 9, 6)} prefs={PREFS} events={[ev("a", 11)]} calendars={[]} annotations={NO_ANNOTATIONS}
+          onSelectSlot={noop} onSelectEvent={noop} onChangeEventTime={noop} onNotice={noop} onShowDay={noop} />,
+      );
+    });
+    expect(host.textContent).toContain("09:00");
+    await act(async () => setTimeFormat("12h"));
+    expect(host.textContent).toContain("9 AM");
+    expect(host.textContent).not.toContain("09:00");
+    expect(host.querySelector("[data-event]")?.getAttribute("aria-label")).toBe("a, 11:00 AM–1:00 PM");
+    act(() => root.unmount());
   });
 });
