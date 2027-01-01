@@ -38,6 +38,8 @@ export interface CalendarRendererProps {
   onNotice: (message: string) => void;
   /** Porta alla vista giorno ("+N altri" del mese). */
   onShowDay: (day: Date) => void;
+  /** Periodo successivo (+1) o precedente (-1): rotella nel mese. */
+  onNavigate: (direction: 1 | -1) => void;
 }
 
 /**

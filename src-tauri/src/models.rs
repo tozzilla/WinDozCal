@@ -102,6 +102,9 @@ pub struct Settings {
     /// Formato delle ore (ADR 026): `system` (ora breve di Windows), `12h` o `24h`.
     #[serde(default = "default_time_format")]
     pub time_format: String,
+    /// Promemoria dei nuovi eventi con orario, in minuti prima (ADR 027); `None` = nessuno.
+    #[serde(default)]
+    pub default_reminder: Option<u16>,
 }
 
 fn default_true() -> bool {
@@ -128,6 +131,7 @@ impl Default for Settings {
             holiday_country: None,
             show_moon_phases: false,
             time_format: default_time_format(),
+            default_reminder: None,
         }
     }
 }

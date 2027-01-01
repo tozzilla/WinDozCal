@@ -791,6 +791,7 @@ fn settings_default_and_roundtrip() {
         holiday_country: Some("IT".into()),
         show_moon_phases: true,
         time_format: "12h".into(),
+        default_reminder: Some(15),
     };
     set_settings(&conn, &changed).unwrap();
     assert_eq!(get_settings(&conn).unwrap(), changed);
@@ -799,7 +800,7 @@ fn settings_default_and_roundtrip() {
     let rows: i64 = conn
         .query_row("SELECT COUNT(*) FROM app_settings", [], |r| r.get(0))
         .unwrap();
-    assert_eq!(rows, 13);
+    assert_eq!(rows, 14);
 
     // Flag di stato indipendente dalle impostazioni.
     assert!(!get_flag(&conn, FLAG_TRAY_NOTICE_SHOWN).unwrap());
@@ -814,14 +815,16 @@ fn settings_default_and_roundtrip() {
     assert_eq!(json["show_week_numbers"], true);
     assert!(json["holiday_country"].is_null());
     assert_eq!(json["time_format"], "system");
+    assert!(json["default_reminder"].is_null());
 
-    // Un JSON senza le chiavi di ADR 024 e 026 (frontend precedente) prende i default.
+    // Un JSON senza le chiavi di ADR 024, 026 e 027 (frontend precedente) prende i default.
     let mut legacy = serde_json::to_value(&defaults).unwrap();
     for key in [
         "show_week_numbers",
         "holiday_country",
         "show_moon_phases",
         "time_format",
+        "default_reminder",
     ] {
         legacy.as_object_mut().unwrap().remove(key);
     }
@@ -877,6 +880,10 @@ fn settings_reject_out_of_range_and_drop_stale_default_calendar() {
         },
         Settings {
             time_format: "am/pm".into(),
+            ..base.clone()
+        },
+        Settings {
+            default_reminder: Some(7),
             ..base.clone()
         },
     ];
@@ -2464,6 +2471,20 @@ fn invalid_stored_time_format_reads_as_system() {
     )
     .unwrap();
     assert_eq!(get_settings(&conn).unwrap().time_format, "system");
+}
+
+#[test]
+fn invalid_stored_default_reminder_reads_as_none_and_keeps_the_rest() {
+    let conn = setup();
+    conn.execute(
+        "INSERT INTO app_settings (key, value)
+         VALUES ('default_reminder', '7'), ('default_duration', '30')",
+        [],
+    )
+    .unwrap();
+    let settings = get_settings(&conn).unwrap();
+    assert_eq!(settings.default_reminder, None);
+    assert_eq!(settings.default_duration, 30);
 }
 
 // ---------------------------------------------------------------------------

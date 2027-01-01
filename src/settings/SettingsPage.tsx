@@ -9,10 +9,10 @@ import type { ThemeMode } from "@/types";
 import { AccountsSettings } from "./AccountsSettings";
 import { CalendarsSettings } from "./CalendarsSettings";
 import { GeneralSettings } from "./GeneralSettings";
+import { NotificationsSettings } from "./NotificationsSettings";
 import { FieldRow, SwitchRow } from "./rows";
 
-// Sezioni PRD §34. Funzionanti: General, Accounts, Calendars, Appearance (tema e compact mode), link ai log in Advanced, About.
-// Notifications: il PRD non elenca voci (ADR 018).
+// Sezioni PRD §34. Notifications: il PRD non elenca voci, il promemoria predefinito viene da ADR 027.
 const SECTIONS = ["General", "Accounts", "Calendars", "Notifications", "Appearance", "Advanced", "About"] as const;
 type Section = (typeof SECTIONS)[number];
 
@@ -56,6 +56,7 @@ export function SettingsPage() {
         {section === "General" && <GeneralSettings />}
         {section === "Accounts" && <AccountsSettings />}
         {section === "Calendars" && <CalendarsSettings />}
+        {section === "Notifications" && <NotificationsSettings />}
         {section === "Appearance" && (
           <div className="max-w-2xl divide-y">
             <FieldRow label={t("settings.theme.label")}>
@@ -86,9 +87,6 @@ export function SettingsPage() {
           </Button>
         )}
         {section === "About" && <About />}
-        {section !== "General" && section !== "Accounts" && section !== "Calendars" && section !== "Appearance" && section !== "Advanced" && section !== "About" && (
-          <p className="text-sm text-muted-foreground">{t("settings.notImplemented")}</p>
-        )}
       </main>
     </div>
   );

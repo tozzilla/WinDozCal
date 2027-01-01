@@ -13,7 +13,12 @@ export const settings: PartialDictionary["settings"] = {
     advanced: "Avancé",
     about: "À propos",
   },
-  notImplemented: "Cette section n'est pas encore implémentée.",
+  defaultReminder: {
+    label: "Rappel par défaut",
+    hint: "Ajouté automatiquement aux nouveaux événements avec une heure, pas à ceux d'une journée entière. Sur les calendriers connectés, il peut aussi alerter vos autres appareils.",
+    none: "Aucun",
+    before: "{n} minutes avant",
+  },
   theme: {
     label: "Thème",
     light: "Clair",

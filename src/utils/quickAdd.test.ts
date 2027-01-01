@@ -36,6 +36,17 @@ describe("parseQuickAdd", () => {
     expect(local(r.end)).toEqual([2026, 11, 4, 0, 0]);
   });
 
+  it.each([9, 12, 17])("un giorno relativo senza orario è di tutto il giorno anche alle %i:20", (hour) => {
+    const now = new Date(2026, 9, 6, hour, 20);
+    for (const [text, day] of [["Ferie domani", 7], ["Holiday tomorrow", 7], ["Ferie oggi", 6], ["Ferie tra 3 giorni", 9]] as const) {
+      const r = parseQuickAdd(text, now)!;
+      expect([text, r.allDay, ...local(r.start)]).toEqual([text, true, 2026, 10, day, 0, 0]);
+    }
+    for (const text of ["Cena domani sera", "Cena domani alle 20", "Dinner tomorrow at 8pm"]) {
+      expect([text, parseQuickAdd(text, now)!.allDay]).toEqual([text, false]);
+    }
+  });
+
   it("senza data restituisce null", () => {
     expect(parseQuickAdd("Comprare il latte", ref)).toBeNull();
   });

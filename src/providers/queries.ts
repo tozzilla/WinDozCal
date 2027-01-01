@@ -44,7 +44,8 @@ export const useEventDetail = (eventId: string | null) =>
 export const fetchEventDetail = (eventId: string) =>
   queryClient.fetchQuery({ queryKey: keys.detail(eventId), queryFn: () => calendarService.getEvent(eventId), staleTime: 0 });
 
-export const useSettings = () => useQuery({ queryKey: keys.settings, queryFn: () => calendarService.getSettings() });
+/** Senza nuovi tentativi: è una lettura locale, e chi crea un evento ne attende l'esito. */
+export const useSettings = () => useQuery({ queryKey: keys.settings, queryFn: () => calendarService.getSettings(), retry: false });
 
 /** Formato dell'ora breve di Windows (ADR 026): un cambio in Windows vale dal riavvio dell'app. */
 export const useSystemTimeFormat = () =>
@@ -54,6 +55,9 @@ export const useSystemTimeFormat = () =>
 export function usePreferences(): Settings {
   return useSettings().data ?? DEFAULT_SETTINGS;
 }
+
+/** Il backend ha risposto, con le impostazioni o con un errore: `usePreferences` non cambierà più da sola. */
+export const usePreferencesReady = (): boolean => !useSettings().isPending;
 
 export function useUpdateSettings() {
   const qc = useQueryClient();

@@ -28,6 +28,7 @@ describe("EventEditor", () => {
   it("salva gli orari appena scritti anche se il campo non ha perso il fuoco", async () => {
     await calendarService.createLocalAccount("Test");
     await queryClient.fetchQuery({ queryKey: ["calendars"], queryFn: () => calendarService.listCalendars() });
+    await queryClient.fetchQuery({ queryKey: ["settings"], queryFn: () => calendarService.getSettings() });
     const spy = vi.spyOn(calendarService, "createEvent");
     const host = document.createElement("div");
     document.body.append(host);
@@ -50,6 +51,7 @@ describe("EventEditor", () => {
   it("un orario non valido blocca il clic su Salva invece di salvare quello vecchio", async () => {
     await calendarService.createLocalAccount("Test");
     await queryClient.fetchQuery({ queryKey: ["calendars"], queryFn: () => calendarService.listCalendars() });
+    await queryClient.fetchQuery({ queryKey: ["settings"], queryFn: () => calendarService.getSettings() });
     const spy = vi.spyOn(calendarService, "createEvent");
     const host = document.createElement("div");
     document.body.append(host);

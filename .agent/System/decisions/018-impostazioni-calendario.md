@@ -11,7 +11,7 @@ PRD §34 elenca in General primo giorno della settimana, orario di lavoro e dura
 - Durata predefinita: clic su una fascia vuota, doppio clic nel mese, nuovo evento dall'editor, Quick Add senza ora di fine.
 - I renderer ricevono le preferenze come dati (`ViewPrefs` in `CalendarRendererProps`, `getRange(date, prefs)`): `src/calendar` non legge le impostazioni.
 - L'avvio automatico di Windows si tocca solo se `start_on_login` cambia, non a ogni salvataggio.
-- Notifications resta senza voci: §34 non ne elenca e §28 descrive il comportamento. Nessuna impostazione inventata.
+- Notifications resta senza voci: §34 non ne elenca e §28 descrive il comportamento. Nessuna impostazione inventata. (Dal 1 gen 2027 contiene il promemoria predefinito: ADR 027.)
 
 ## Conseguenze
 - Le preferenze di calendario sono per installazione (SQLite), il compact mode per profilo WebView; entrambe restano sulla macchina.

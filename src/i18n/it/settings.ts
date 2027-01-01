@@ -10,7 +10,12 @@ export const settings = {
     advanced: "Avanzate",
     about: "Informazioni",
   },
-  notImplemented: "Sezione non ancora implementata.",
+  defaultReminder: {
+    label: "Promemoria predefinito",
+    hint: "Si aggiunge da solo ai nuovi eventi con orario, non a quelli di tutto il giorno. Sui calendari collegati può avvisare anche gli altri dispositivi.",
+    none: "Nessuno",
+    before: "{n} minuti prima",
+  },
   theme: {
     label: "Tema",
     light: "Chiaro",

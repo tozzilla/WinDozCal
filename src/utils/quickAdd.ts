@@ -26,17 +26,19 @@ function activeParsers() {
  */
 export function parseQuickAdd(text: string, reference: Date = new Date(), defaultMinutes = 60): QuickAddResult | null {
   const matches = activeParsers()
-    .map((p) => p.parse(text, reference, { forwardDate: true })[0])
-    .filter((m): m is chrono.ParsedResult => !!m);
+    .map((parser) => ({ parser, match: parser.parse(text, reference, { forwardDate: true })[0] }))
+    .filter((m) => !!m.match);
   if (matches.length === 0) return null;
-  const match = matches.reduce((best, m) => (m.text.length > best.text.length ? m : best));
+  const { parser, match } = matches.reduce((best, m) => (m.match.text.length > best.match.text.length ? m : best));
 
   const title = (text.slice(0, match.index) + text.slice(match.index + match.text.length))
     .replace(/\s+/g, " ")
     .replace(/\s+(alle|alle ore|at|on|il|la|di)$/i, "")
     .trim();
   // Un'ora implicita diversa da mezzogiorno viene da una parte del giorno ("sabato sera"): vale come orario.
-  const timed = match.start.isCertain("hour") || match.start.get("hour") !== 12;
+  // "domani" e "oggi" ereditano invece l'ora del riferimento: si rilegge con il riferimento a mezzogiorno.
+  const noon = new Date(reference.getFullYear(), reference.getMonth(), reference.getDate(), 12);
+  const timed = match.start.isCertain("hour") || parser.parse(match.text, noon, { forwardDate: true })[0]?.start.get("hour") !== 12;
 
   if (!timed) {
     const start = match.start.date();

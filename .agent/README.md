@@ -4,7 +4,7 @@ Punto di ingresso per ogni sessione. Leggere prima di pianificare; aggiornare do
 
 ## Stato attuale (1 gen 2027)
 
-Release v0.8.0 (1 gen 2027): formato orario a 12 o 24 ore (ADR 026) e Impostazioni aperte su Generale, dall'issue #2; restano da decidere, della stessa issue, la rotella del mouse nel Mese e il promemoria predefinito. Prima, v0.7.0 (31 dic 2026): finestra in vetro, pannelli satinati ed effetti di luce (ADR 025); la 0.6.3 ha portato la rifinitura grafica. Ancora prima: v0.6.0-0.6.2 (numero della settimana, festività, fasi lunari, icona del tray con il giorno, nuova icona dell'app), v0.5.4 (Google Calendar, CalDAV, cinque lingue). Fase 2 completata con v0.4.0 (aperta la verifica Microsoft con account reale). Test: frontend 138/138, Rust 151/151.
+Release v0.9.0 (1 gen 2027): promemoria predefinito e rotella nel Mese (ADR 027), dall'issue #2, e Quick Add che legge "domani" senza orario come tutto il giorno. Lo stesso giorno la v0.8.0: formato orario a 12 o 24 ore (ADR 026) e Impostazioni aperte su Generale. Prima, v0.7.0 (31 dic 2026): finestra in vetro, pannelli satinati ed effetti di luce (ADR 025); la 0.6.3 ha portato la rifinitura grafica. Ancora prima: v0.6.0-0.6.2 (numero della settimana, festività, fasi lunari, icona del tray con il giorno, nuova icona dell'app), v0.5.4 (Google Calendar, CalDAV, cinque lingue). Fase 2 completata con v0.4.0 (aperta la verifica Microsoft con account reale). Test: frontend 159/159, Rust 152/152.
 
 ### Seguiti aperti dai piani archiviati
 
@@ -13,7 +13,7 @@ Release v0.8.0 (1 gen 2027): formato orario a 12 o 24 ore (ADR 026) e Impostazio
 - Barra del titolo integrata nel vetro: da decidere.
 - Google: riconnessione dopo la scadenza del token e ritorno di "Prova spostamento" su Lavoro, non risultano verificati.
 - CalDAV: ADR 023 ancora Proposto; provato solo con Radicale (non con Baïkal, Nextcloud, Synology, iCloud); dominio registrabile degli href con un elenco corto invece della Public Suffix List.
-- Microsoft: le eccezioni e le cancellazioni di una serie si leggono solo nella finestra di sync (da 30 giorni prima del primo sync, ADR 014), mentre la serie si espande in locale su tutto il passato: le occorrenze più vecchie cancellate o spostate sul server possono comparire all'orario originale. Dedotto dal codice, da provare con un account reale.
+- Microsoft: le eccezioni e le cancellazioni di una serie si leggono solo nella finestra di sync (da 30 giorni prima del primo sync, ADR 014), mentre la serie si espande in locale su tutto il passato: le occorrenze più vecchie cancellate o spostate sul server possono comparire all'orario originale. Dedotto dal codice. Ripreso, con altri rischi di perdita di dati nella stessa sincronizzazione, in [Tasks/microsoft-riconciliazione-serie.md](Tasks/microsoft-riconciliazione-serie.md).
 
 ## Gerarchia documenti
 
@@ -30,7 +30,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | Documento | Contenuto |
 |---|---|
 | [System/architecture.md](System/architecture.md) | Layering, flusso dati local-first, mappa directory |
-| [System/decisions/](System/decisions/) | ADR 001-026 (stato in ciascun file) |
+| [System/decisions/](System/decisions/) | ADR 001-027 (stato in ciascun file) |
 | [Tasks/fase-1.md](Tasks/fase-1.md) | Piano a stage Fase 1 (PRD §42) |
 | [Tasks/completed/fase-2.md](Tasks/completed/fase-2.md) | Fase 2 (PRD §43), completata con v0.4.0 (aperta la verifica Microsoft con account reale) |
 | [Tasks/fase-3.md](Tasks/fase-3.md) | Bozza Fase 3 (§44) |
@@ -40,6 +40,8 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | [Tasks/completed/release-0.5.4.md](Tasks/completed/release-0.5.4.md) | Release 0.5.4: Google nell'app pubblica, decisioni, verifiche e comando di build |
 | [Tasks/completed/i18n-caldav.md](Tasks/completed/i18n-caldav.md) | Localizzazione it/en/es/fr/de (ADR 022) e account CalDAV (ADR 023): rilasciati con la 0.5.4 (26 nov 2026) |
 | [Tasks/settimana-festivita-lune.md](Tasks/settimana-festivita-lune.md) | Numero della settimana, festività nazionali, fasi lunari (ADR 024) e fix degli eventi tutto il giorno: rilasciati con la 0.6.0 (26 nov 2026) |
+| [Tasks/completed/promemoria-rotella.md](Tasks/completed/promemoria-rotella.md) | Promemoria predefinito e rotella nel Mese (ADR 027): rilasciati con la 0.9.0 (1 gen 2027) |
+| [Tasks/microsoft-riconciliazione-serie.md](Tasks/microsoft-riconciliazione-serie.md) | Indagine sulla sincronizzazione delle serie Microsoft, dopo la 0.9.0: in attesa di approvazione |
 | [Tasks/sposta-evento-calendario.md](Tasks/sposta-evento-calendario.md) | Spostare un evento tra calendari (bug stage 5) e UNTIL a data delle serie Google |
 | [../DESIGN.md](../DESIGN.md), [../PRODUCT.md](../PRODUCT.md) | Sistema visivo e verità di prodotto (skill impeccable) |
 
@@ -73,6 +75,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | 024 | Numero della settimana, festività nazionali, fasi lunari (estende il PRD) | Accettato |
 | 025 | Trasparenze ed effetti di luce (aggiorna ADR 016) | Accettato |
 | 026 | Formato orario a 12 o 24 ore (estende il PRD) | Accettato |
+| 027 | Promemoria predefinito e rotella nel Mese (estende il PRD) | Accettato |
 
 "Accettato" = deriva direttamente dal PRD. Nuovo ADR: numero successivo, formato Contesto / Decisione / Conseguenze / Stato.
 

@@ -9,19 +9,27 @@ import { calendarColor } from "./colors";
 import { EventIcon, eventSurface } from "./appearance";
 import { HolidayLabel, isHoliday, MoonMark } from "./DayMarks";
 import { visibleChips } from "./monthChips";
+import { WHEEL_IDLE, wheelStep } from "./monthWheel";
 import type { CalendarRendererProps } from "./types";
 
 /** Colonna del numero di settimana (ADR 024), uguale in intestazione e corpo. */
 const WEEK_COL = "2rem";
 
 /** Vista mensile compatta (PRD §5): tanti eventi quanti ne contiene la cella, poi "+N altri" porta al giorno. */
-export function MonthView({ date, prefs, events, calendars, annotations, onSelectSlot, onSelectEvent, onShowDay }: CalendarRendererProps) {
+export function MonthView({ date, prefs, events, calendars, annotations, onSelectSlot, onSelectEvent, onShowDay, onNavigate }: CalendarRendererProps) {
   const t = useT();
   useTimeFormat();
   const today = new Date();
   const grid = getMonthGrid(date, prefs.weekStartsOn);
   const weeks = prefs.showWeekNumbers;
   const columns = { gridTemplateColumns: weeks ? `${WEEK_COL} repeat(7, minmax(0, 1fr))` : "repeat(7, minmax(0, 1fr))" };
+
+  const wheel = useRef(WHEEL_IDLE);
+  const onWheel = (e: React.WheelEvent) => {
+    const next = wheelStep(wheel.current, e);
+    wheel.current = next.state;
+    if (next.step !== 0) onNavigate(next.step);
+  };
 
   // Altezza di una riga, per mostrare solo gli eventi che ci stanno interi.
   const body = useRef<HTMLDivElement>(null);
@@ -38,7 +46,7 @@ export function MonthView({ date, prefs, events, calendars, annotations, onSelec
   }, []);
 
   return (
-    <div className="flex h-full flex-col bg-grid">
+    <div className="flex h-full flex-col bg-grid" onWheel={onWheel}>
       <div className="grid border-b bg-card" style={columns}>
         {weeks && <div />}
         {getWeekDays(date, prefs.weekStartsOn).map((d) => (

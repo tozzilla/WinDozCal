@@ -12,7 +12,12 @@ export const settings: Dictionary["settings"] = {
     advanced: "Advanced",
     about: "About",
   },
-  notImplemented: "This section is not implemented yet.",
+  defaultReminder: {
+    label: "Default reminder",
+    hint: "Added automatically to new timed events, not to all-day ones. On connected calendars it can also alert your other devices.",
+    none: "None",
+    before: "{n} minutes before",
+  },
   theme: {
     label: "Theme",
     light: "Light",

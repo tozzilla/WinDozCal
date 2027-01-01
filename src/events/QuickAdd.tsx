@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { calendarColor } from "@/calendar/colors";
-import { pickCalendar } from "@/events/draft";
+import { defaultReminders, pickCalendar } from "@/events/draft";
 import { dateFormat, errorText, useT } from "@/i18n";
-import { useCalendars, useCreateEvent, usePreferences } from "@/providers/queries";
+import { useCalendars, useCreateEvent, usePreferences, usePreferencesReady } from "@/providers/queries";
 import { useEditorStore } from "@/stores/editorStore";
 import { useUiStore } from "@/stores/uiStore";
 import { formatTime, localTimezone, toIsoWithOffset } from "@/utils/date";
@@ -21,6 +21,7 @@ export function QuickAdd() {
   const { data: calendars = [] } = useCalendars();
   const create = useCreateEvent();
   const settings = usePreferences();
+  const ready = usePreferencesReady();
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -40,7 +41,7 @@ export function QuickAdd() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!parsed || !calendar) return;
+    if (!parsed || !calendar || !ready) return;
     if (!parsed.title) return setError(t("events.quickAdd.needTitle"));
     try {
       await create.mutateAsync({
@@ -61,7 +62,7 @@ export function QuickAdd() {
           pattern: null,
         },
         attendees: [],
-        reminders: [],
+        reminders: defaultReminders(parsed.allDay, settings.default_reminder),
       });
       setCurrentDate(parsed.start);
       setNotice(t("events.quickAdd.created", { title: parsed.title, date: dayFormat().format(parsed.start) }));
@@ -112,7 +113,7 @@ export function QuickAdd() {
           <Button type="button" variant="ghost" onClick={moreOptions}>
             {t("events.quickAdd.moreOptions")}
           </Button>
-          <Button type="submit" disabled={!parsed || !calendar || create.isPending}>
+          <Button type="submit" disabled={!parsed || !calendar || !ready || create.isPending}>
             {t("events.quickAdd.create")}
           </Button>
         </div>

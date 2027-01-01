@@ -13,7 +13,12 @@ export const settings: PartialDictionary["settings"] = {
     advanced: "Erweitert",
     about: "Info",
   },
-  notImplemented: "Dieser Bereich ist noch nicht implementiert.",
+  defaultReminder: {
+    label: "Standarderinnerung",
+    hint: "Wird neuen Terminen mit Uhrzeit automatisch hinzugefügt, nicht ganztägigen. Bei verbundenen Kalendern kann sie auch auf deinen anderen Geräten erscheinen.",
+    none: "Keine",
+    before: "{n} Minuten vorher",
+  },
   theme: {
     label: "Design",
     light: "Hell",

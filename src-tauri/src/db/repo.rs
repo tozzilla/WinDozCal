@@ -599,6 +599,7 @@ const KEY_SHOW_WEEK_NUMBERS: &str = "show_week_numbers";
 const KEY_HOLIDAY_COUNTRY: &str = "holiday_country";
 const KEY_SHOW_MOON_PHASES: &str = "show_moon_phases";
 const KEY_TIME_FORMAT: &str = "time_format";
+const KEY_DEFAULT_REMINDER: &str = "default_reminder";
 /// Lingua effettiva comunicata dal frontend (ADR 022), usata da tray e notifiche all'avvio.
 const KEY_RESOLVED_LANGUAGE: &str = "resolved_language";
 /// Valori ammessi per `Settings.language`.
@@ -607,6 +608,8 @@ pub const LANGUAGES: [&str; 6] = ["system", "it", "en", "es", "fr", "de"];
 pub const TIME_FORMATS: [&str; 3] = ["system", "12h", "24h"];
 /// Durate ammesse per i nuovi eventi, in minuti.
 pub const DEFAULT_DURATIONS: [u16; 6] = [15, 30, 45, 60, 90, 120];
+/// Anticipi ammessi per il promemoria predefinito, in minuti (ADR 027).
+pub const DEFAULT_REMINDERS: [u16; 4] = [5, 10, 15, 30];
 /// Flag: la notifica "ancora attivo nel tray" e' gia' stata mostrata.
 pub const FLAG_TRAY_NOTICE_SHOWN: &str = "tray_notice_shown";
 
@@ -677,6 +680,9 @@ pub fn get_settings(conn: &Connection) -> AppResult<Settings> {
         time_format: get_value(conn, KEY_TIME_FORMAT)?
             .filter(|v| TIME_FORMATS.contains(&v.as_str()))
             .unwrap_or(default.time_format),
+        default_reminder: get_value(conn, KEY_DEFAULT_REMINDER)?
+            .and_then(|v| v.parse().ok())
+            .filter(|m| DEFAULT_REMINDERS.contains(m)),
     };
     if validate_preferences(&settings).is_err() {
         settings = Settings {
@@ -725,6 +731,13 @@ fn validate_preferences(s: &Settings) -> Result<(), String> {
     }
     if !TIME_FORMATS.contains(&s.time_format.as_str()) {
         return Err(format!("time_format must be one of {TIME_FORMATS:?}"));
+    }
+    if s.default_reminder
+        .is_some_and(|m| !DEFAULT_REMINDERS.contains(&m))
+    {
+        return Err(format!(
+            "default_reminder must be null or one of {DEFAULT_REMINDERS:?}"
+        ));
     }
     if !DEFAULT_DURATIONS.contains(&s.default_duration) {
         return Err(format!(
@@ -792,6 +805,14 @@ pub fn set_settings(conn: &Connection, settings: &Settings) -> AppResult<()> {
         &settings.show_moon_phases.to_string(),
     )?;
     set_value(&tx, KEY_TIME_FORMAT, &settings.time_format)?;
+    set_value(
+        &tx,
+        KEY_DEFAULT_REMINDER,
+        &settings
+            .default_reminder
+            .map(|m| m.to_string())
+            .unwrap_or_default(),
+    )?;
     tx.commit()?;
     Ok(())
 }

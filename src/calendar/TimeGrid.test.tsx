@@ -41,6 +41,7 @@ describe("TimeGrid", () => {
           onChangeEventTime={onChangeEventTime}
           onNotice={onNotice}
           onShowDay={() => {}}
+          onNavigate={() => {}}
         />,
       );
     });
@@ -86,6 +87,7 @@ describe("TimeGrid", () => {
           onChangeEventTime={() => {}}
           onNotice={() => {}}
           onShowDay={() => {}}
+          onNavigate={() => {}}
         />,
       );
     });
@@ -122,6 +124,7 @@ describe("TimeGrid", () => {
           onChangeEventTime={() => {}}
           onNotice={() => {}}
           onShowDay={() => {}}
+          onNavigate={() => {}}
         />,
       );
     });
@@ -142,7 +145,7 @@ describe("TimeGrid", () => {
     await act(async () => {
       root.render(
         <WeekView date={new Date(2026, 9, 6)} prefs={PREFS} events={[ev("a", 11)]} calendars={[]} annotations={NO_ANNOTATIONS}
-          onSelectSlot={noop} onSelectEvent={noop} onChangeEventTime={noop} onNotice={noop} onShowDay={noop} />,
+          onSelectSlot={noop} onSelectEvent={noop} onChangeEventTime={noop} onNotice={noop} onShowDay={noop} onNavigate={noop} />,
       );
     });
     expect(host.textContent).toContain("09:00");

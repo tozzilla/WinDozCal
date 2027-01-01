@@ -6,6 +6,7 @@ import { dateFormat, errorText, useT } from "@/i18n";
 import { openExternal } from "@/providers/externalLinks";
 import {
   usePreferences,
+  usePreferencesReady,
   useAccounts,
   useCalendars,
   useCreateEvent,
@@ -25,7 +26,7 @@ import { isValidConferenceUrl } from "@/utils/validation";
 import { AppearanceField } from "./AppearanceField";
 import { AttendeesField } from "./AttendeesField";
 import { moveBlockReason } from "./move";
-import { draftToFields, emptyDraft, eventToDraft, pickCalendar, toDateInput, toTimeInput, validateDraft, type EventDraft } from "./draft";
+import { defaultReminders, draftToFields, emptyDraft, eventToDraft, pickCalendar, toDateInput, toTimeInput, validateDraft, type EventDraft } from "./draft";
 import { weekdayOf, WEEKDAYS, type RecurrenceFreq, type Weekday } from "./recurrence";
 import { RemindersField } from "./RemindersField";
 import { ScopeChoice } from "./ScopeChoice";
@@ -53,6 +54,7 @@ export function EventEditor() {
   const { data: calendars = [] } = useCalendars();
   const { data: accounts = [] } = useAccounts();
   const settings = usePreferences();
+  const ready = usePreferencesReady();
   const create = useCreateEvent();
   const update = useUpdateEvent();
   const move = useMoveEvent();
@@ -65,6 +67,8 @@ export function EventEditor() {
   /** Salvataggio di un'occorrenza in attesa della scelta della portata. */
   const [choosingScope, setChoosingScope] = useState(false);
   const initialised = useRef(false);
+  /** Promemoria cambiati a mano: da lì "Tutto il giorno" non tocca più l'elenco (ADR 027). */
+  const remindersTouched = useRef(false);
   const form = useRef<HTMLFormElement>(null);
   // Occorrenza di una serie (espansa o eccezione): il dettaglio è quello della serie o dell'eccezione;
   // per un'eccezione serve anche la serie, da cui vengono la regola e "tutta la serie".
@@ -82,6 +86,7 @@ export function EventEditor() {
   useEffect(() => {
     if (!open) {
       initialised.current = false;
+      remindersTouched.current = false;
       setDraft(null);
       setErrors([]);
       setConfirmDelete(false);
@@ -90,9 +95,12 @@ export function EventEditor() {
     }
     if (initialised.current) return;
     if (!event) {
+      // Durata, calendario e promemoria predefiniti vengono dalle impostazioni: si aspetta la risposta.
+      if (!ready) return;
       initialised.current = true;
       const base = emptyDraft(pickCalendar(calendars, settings.default_calendar_id)?.id ?? "", slot, settings.default_duration);
-      setDraft(preset ? { ...base, title: preset.title, allDay: preset.allDay } : base);
+      const allDay = preset?.allDay ?? false;
+      setDraft({ ...base, title: preset?.title ?? "", allDay, reminders: defaultReminders(allDay, settings.default_reminder) });
     } else if (detail.data && !detail.isFetching && (!ref?.isException || (seriesDetail.data && !seriesDetail.isFetching))) {
       initialised.current = true;
       let d = eventToDraft(detail.data.event, detail.data.attendees, detail.data.reminders);
@@ -106,14 +114,14 @@ export function EventEditor() {
       }
       setDraft(d);
     }
-  }, [open, event, slot, preset, detail.data, detail.isFetching, seriesDetail.data, seriesDetail.isFetching, writable.length]);
+  }, [open, event, slot, preset, detail.data, detail.isFetching, seriesDetail.data, seriesDetail.isFetching, writable.length, ready]);
 
   // Chiude solo con un clic sul fondo; si ignora quello che arriva subito dopo l'apertura (secondo clic di un doppio clic).
   const onBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget && Date.now() - openedAt > 500) close();
   };
 
-  if (open && event && !draft) {
+  if (open && !draft && (event || !ready)) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center scrim bg-rail/45 p-4" onClick={onBackdropClick}>
         <div className="rounded-lg border panel bg-popover p-5 text-sm shadow-[0_18px_48px_rgb(16_20_42/0.28)]">
@@ -135,6 +143,9 @@ export function EventEditor() {
   if (!open || !draft) return null;
 
   const set = <K extends keyof EventDraft>(key: K, value: EventDraft[K]) => setDraft({ ...draft, [key]: value });
+
+  const toggleAllDay = (allDay: boolean) =>
+    setDraft({ ...draft, allDay, reminders: event || remindersTouched.current ? draft.reminders : defaultReminders(allDay, settings.default_reminder) });
 
   // Cambio di calendario di un evento esistente (ADR 020): copia nel nuovo calendario e cancellazione
   // dell'originale; per una serie si sposta sempre la serie intera.
@@ -270,7 +281,7 @@ export function EventEditor() {
           </div>
 
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={draft.allDay} onChange={(e) => set("allDay", e.target.checked)} />
+            <input type="checkbox" checked={draft.allDay} onChange={(e) => toggleAllDay(e.target.checked)} />
             {t("events.editor.allDay")}
           </label>
 
@@ -379,7 +390,13 @@ export function EventEditor() {
             onChange={(v) => set("attendees", v)}
             readOnlyNote={caldavTarget ? t("events.attendees.caldavNote") : undefined}
           />
-          <RemindersField value={draft.reminders} onChange={(v) => set("reminders", v)} />
+          <RemindersField
+            value={draft.reminders}
+            onChange={(v) => {
+              remindersTouched.current = true;
+              set("reminders", v);
+            }}
+          />
         </fieldset>
         </div>
 

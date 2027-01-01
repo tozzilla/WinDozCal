@@ -141,6 +141,8 @@ export interface Settings {
   show_moon_phases: boolean;
   /** Formato delle ore (ADR 026); `system` segue il formato dell'ora breve di Windows. */
   time_format: TimeFormatSetting;
+  /** Promemoria dei nuovi eventi con orario, in minuti prima; `null` = nessuno (ADR 027). */
+  default_reminder: number | null;
 }
 
 /** Formato orario effettivo e impostazione (ADR 026). */
@@ -168,10 +170,14 @@ export const DEFAULT_SETTINGS: Settings = {
   holiday_country: null,
   show_moon_phases: false,
   time_format: "system",
+  default_reminder: null,
 };
 
 /** Durate ammesse per i nuovi eventi (docs/CONTRACT.md). */
 export const DEFAULT_DURATIONS = [15, 30, 45, 60, 90, 120] as const;
+
+/** Anticipi ammessi per il promemoria predefinito, in minuti (docs/CONTRACT.md). */
+export const DEFAULT_REMINDERS = [5, 10, 15, 30] as const;
 
 /** Provider esterni con client OAuth in questa build: solo i loro pulsanti si mostrano. */
 export interface ProviderAvailability {

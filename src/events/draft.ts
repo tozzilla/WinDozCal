@@ -53,6 +53,14 @@ export function pickCalendar(calendars: Calendar[], defaultId: string | null): C
   return writable.find((c) => c.id === defaultId) ?? writable.find((c) => c.visible) ?? writable[0];
 }
 
+/**
+ * Promemoria di un evento nuovo (ADR 027). Mai per gli eventi tutto il giorno: l'anticipo si conta
+ * dalla mezzanotte e la notifica arriverebbe la sera prima.
+ */
+export function defaultReminders(allDay: boolean, minutes: number | null): NewReminder[] {
+  return allDay || minutes === null ? [] : [{ minutes_before: minutes, type: "popup" }];
+}
+
 export function emptyDraft(calendarId: string, slot?: { start: Date; end: Date } | null, durationMinutes = 60): EventDraft {
   const start = slot?.start ?? new Date(new Date().setMinutes(0, 0, 0));
   const end = slot?.end ?? new Date(start.getTime() + durationMinutes * 60_000);

@@ -84,6 +84,7 @@ export function CalendarSurface() {
           );
         }}
         onNotice={setNotice}
+        onNavigate={(direction) => setCurrentDate(renderer.navigate(currentDate, direction))}
         onShowDay={(day) => {
           setCurrentDate(day);
           setView("day");
