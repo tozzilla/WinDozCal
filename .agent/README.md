@@ -41,7 +41,7 @@ In caso di conflitto prevale il livello più alto. Un livello inferiore non può
 | [Tasks/completed/i18n-caldav.md](Tasks/completed/i18n-caldav.md) | Localizzazione it/en/es/fr/de (ADR 022) e account CalDAV (ADR 023): rilasciati con la 0.5.4 (26 nov 2026) |
 | [Tasks/settimana-festivita-lune.md](Tasks/settimana-festivita-lune.md) | Numero della settimana, festività nazionali, fasi lunari (ADR 024) e fix degli eventi tutto il giorno: rilasciati con la 0.6.0 (26 nov 2026) |
 | [Tasks/completed/promemoria-rotella.md](Tasks/completed/promemoria-rotella.md) | Promemoria predefinito e rotella nel Mese (ADR 027): rilasciati con la 0.9.0 (1 gen 2027) |
-| [Tasks/microsoft-riconciliazione-serie.md](Tasks/microsoft-riconciliazione-serie.md) | Indagine sulla sincronizzazione delle serie Microsoft, dopo la 0.9.0: in attesa di approvazione |
+| [Tasks/microsoft-riconciliazione-serie.md](Tasks/microsoft-riconciliazione-serie.md) | Indagine sulla sincronizzazione delle serie Microsoft, stage 1 fatto (1 gen 2027): problemi confermati sul server simulato; stage 2 in attesa di client ID e account di prova |
 | [Tasks/sposta-evento-calendario.md](Tasks/sposta-evento-calendario.md) | Spostare un evento tra calendari (bug stage 5) e UNTIL a data delle serie Google |
 | [../DESIGN.md](../DESIGN.md), [../PRODUCT.md](../PRODUCT.md) | Sistema visivo e verità di prodotto (skill impeccable) |
 
